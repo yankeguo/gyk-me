@@ -33,6 +33,21 @@ export type Post = PostSummary & {
 
 /** Newest first — the order the index renders them in. */
 const postEntries = {
+  "software-as-demo": {
+    date: "2026-12-03",
+    locales: {
+      zh: {
+        title: "代码沦为 Demo，配置只剩密钥：通用软件的退场",
+        summary:
+          "未来的软件行业可能只剩两极：底层的核心基础库，与顶层完全定制化的孤品。论坛、项目管理、商用 ERP，乃至当下扎堆涌现的通用 Agent 平台，都会从「可配置的产品」降格为「供 AI 参考的 Demo」；而那份动辄上千行、宛如天书的配置文件，最终只会剩下几行安全凭据。",
+      },
+      en: {
+        title: "Code as Demo, Config as Secrets: The Exit of General Software",
+        summary:
+          "Software is collapsing toward two poles: solid foundational libraries at the bottom, and fully bespoke builds at the top. Forums, issue trackers, commercial ERPs, and even today's rush of general-purpose agent platforms will exit as products and survive mostly as reference demos for AI—while thousand-line configuration scriptures shrink to a handful of secrets.",
+      },
+    },
+  },
   "dsh-infini-goal": {
     date: "2026-11-16",
     locales: {
