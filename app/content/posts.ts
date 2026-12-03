@@ -37,14 +37,14 @@ const postEntries = {
     date: "2026-12-03",
     locales: {
       zh: {
-        title: "代码沦为 Demo，配置只剩密钥：通用软件的退场",
+        title: "通用软件正在变成 Demo",
         summary:
-          "未来的软件行业可能只剩两极：底层的核心基础库，与顶层完全定制化的孤品。论坛、项目管理、商用 ERP，乃至当下扎堆涌现的通用 Agent 平台，都会从「可配置的产品」降格为「供 AI 参考的 Demo」；而那份动辄上千行、宛如天书的配置文件，最终只会剩下几行安全凭据。",
+          "通用可配置软件的繁荣，建立在改代码太贵、太慢这个前提之上。当 AI 把修改、测试和发版压缩到几分钟，行为配置会退回源码，外部配置只剩凭据与部署绑定；大量论坛、工单、商用 ERP 乃至眼下扎堆的通用 Agent 平台，会从被部署运行的产品退成供参考的 Demo，留下底层基础库与顶层定制系统两极。这篇把机制、卡点，以及这套判断不成立的边界一起写清楚。",
       },
       en: {
-        title: "Code as Demo, Config as Secrets: The Exit of General Software",
+        title: "General Software Is Becoming a Demo",
         summary:
-          "Software is collapsing toward two poles: solid foundational libraries at the bottom, and fully bespoke builds at the top. Forums, issue trackers, commercial ERPs, and even today's rush of general-purpose agent platforms will exit as products and survive mostly as reference demos for AI—while thousand-line configuration scriptures shrink to a handful of secrets.",
+          "Configurable general-purpose software flourished because changing code was slow and expensive. Once AI compresses editing, testing, and deployment to minutes, behavioral configuration moves back into source code and external config shrinks to credentials and deployment bindings. Forums, trackers, commercial ERPs, and many general agent platforms shift from deployed products to reference demos, leaving foundational libraries and bespoke builds at the two poles—along with the real constraints and boundaries where this shift does not hold.",
       },
     },
   },
