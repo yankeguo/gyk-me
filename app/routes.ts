@@ -17,7 +17,10 @@ import {
  */
 export default [
   index("routes/home.tsx"),
-  route("posts/software-as-demo", "routes/post.software-as-demo.tsx"),
+  route(
+    "posts/after-general-software",
+    "routes/post.after-general-software.tsx",
+  ),
   route("posts/dsh-infini-goal", "routes/post.dsh-infini-goal.tsx"),
   route("posts/dsh-devlead", "routes/post.dsh-devlead.tsx"),
   route("posts/html-as-interface", "routes/post.html-as-interface.tsx"),
@@ -28,7 +31,10 @@ export default [
   route("posts/sensor-actuator", "routes/post.sensor-actuator.tsx"),
   ...prefix("zh", [
     index("routes/zh/home.tsx"),
-    route("posts/software-as-demo", "routes/zh/post.software-as-demo.tsx"),
+    route(
+      "posts/after-general-software",
+      "routes/zh/post.after-general-software.tsx",
+    ),
     route("posts/dsh-infini-goal", "routes/zh/post.dsh-infini-goal.tsx"),
     route("posts/dsh-devlead", "routes/zh/post.dsh-devlead.tsx"),
     route("posts/html-as-interface", "routes/zh/post.html-as-interface.tsx"),

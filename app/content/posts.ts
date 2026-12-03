@@ -33,18 +33,18 @@ export type Post = PostSummary & {
 
 /** Newest first — the order the index renders them in. */
 const postEntries = {
-  "software-as-demo": {
+  "after-general-software": {
     date: "2026-12-03",
     locales: {
       zh: {
-        title: "通用软件正在变成 Demo",
+        title: "当通用软件不再是默认",
         summary:
-          "通用可配置软件的繁荣，建立在改代码太贵、太慢这个前提之上。当 AI 把修改、测试和发版压缩到几分钟，行为配置会退回源码，外部配置只剩凭据与部署绑定；大量论坛、工单、商用 ERP 乃至眼下扎堆的通用 Agent 平台，会从被部署运行的产品退成供参考的 Demo，留下底层基础库与顶层定制系统两极。这篇把机制、卡点，以及这套判断不成立的边界一起写清楚。",
+          "高度可配置的通用软件之所以繁荣，是因为过去修改和交付代码太贵、太慢。当 AI 把改代码、跑测试和发版压缩到几分钟，行为配置会退回源码，外部配置收窄到凭据与部署绑定，软件生态向底层基础库与顶层定制系统两极收拢——大量中间层产品则随之退成参考实现。这篇把背后的机制、工程卡点，以及这套判断不成立的边界一起写清楚。",
       },
       en: {
-        title: "General Software Is Becoming a Demo",
+        title: "When General Software Stops Being the Default",
         summary:
-          "Configurable general-purpose software flourished because changing code was slow and expensive. Once AI compresses editing, testing, and deployment to minutes, behavioral configuration moves back into source code and external config shrinks to credentials and deployment bindings. Forums, trackers, commercial ERPs, and many general agent platforms shift from deployed products to reference demos, leaving foundational libraries and bespoke builds at the two poles—along with the real constraints and boundaries where this shift does not hold.",
+          "Heavily configurable general-purpose software flourished because changing and shipping code was slow and expensive. Once AI compresses editing, testing, and deployment to minutes, behavioral configuration returns to source code, external config narrows to credentials and deployment bindings, and software pulls toward foundational libraries and bespoke builds—with much of the middle layer drifting into reference demos as a byproduct. This essay lays out the mechanism, the engineering constraints, and the boundaries where general software still holds.",
       },
     },
   },

@@ -1,15 +1,15 @@
 /**
- * The `software-as-demo` post, Chinese and English.
+ * The `after-general-software` post, Chinese and English.
  *
  * An argument about the thinning of configurable middle-layer software under
- * AI: general-purpose products (forums, trackers, commercial ERPs, and today's
- * general agent platforms) lose the economic premise that created them and
- * shift into reference demos. When AI compresses editing, testing, and
- * deploying code to minutes, behavioral configuration moves back into source
- * code, external config shrinks to credentials and deployment bindings, and
- * production software pulls toward foundational libraries and bespoke builds—
- * subject to real constraints in verification, data longevity, taste, and the
- * categories (networks, compliance, maintenance) where the shift does not hold.
+ * AI: general-purpose products existed because changing code was slow and
+ * expensive. Once AI compresses editing, testing, and deploying code to
+ * minutes, behavioral configuration returns to source code, external config
+ * narrows to credentials and deployment bindings, and production software pulls
+ * toward foundational libraries and bespoke builds—turning much of the old
+ * middle layer into reference demos as a byproduct—subject to real constraints
+ * in verification, data longevity, taste, and the categories (networks,
+ * compliance, maintenance) where general software remains the right choice.
  * The two bodies carry the same argument, not the same sentences.
  */
 
@@ -25,14 +25,18 @@ function CodeBlock({ children }: { children: string }) {
   return createElement("pre", null, createElement("code", null, children));
 }
 
-function SoftwareAsDemoZh() {
+function AfterGeneralSoftwareZh() {
   return (
     <>
       <p>
-        假设几年后，你接手一家公司的内部系统——工单、库存、财务审批和团队讨论都在里面跑。按现在的习惯，你会先去找部署目录里的配置文件，做好心理准备去读一份上千行的
-        YAML 或 DSL。
+        过去三十年，软件工程把相当大一部分精力花在两件事上：在一台通用机器上装出成百上千个旋钮，好让它勉强适配所有人；再写厚厚的说明书、养一支庞大的实施顾问队伍，教用户这三百个旋钮到底该怎么拧，以及拧错哪两个会互相打架。
       </p>
-      <p>打开之后，里面只有几行：</p>
+      <p>
+        整个行业早已把这件事当成理所当然，很少停下来追问：如果改机器本身只要几分钟，这些旋钮还剩多少存在的理由？
+      </p>
+      <p>
+        假设几年后，你接手一家公司的内部系统——工单、库存、财务审批和团队讨论都在里面跑。按现在的习惯，你会先去翻部署目录里的配置，做好心理准备去面对一份密密麻麻的「旋钮清单」。结果打开之后，里面只有四行：
+      </p>
       <CodeBlock>{`DATABASE_URL="postgres://..."
 OAUTH_CLIENT_SECRET="..."
 PAYMENT_API_KEY="..."
@@ -40,26 +44,26 @@ SESSION_SIGNING_KEY="..."`}</CodeBlock>
       <p>
         没有插件注册表，没有工作流规则文件，也没有{" "}
         <code>enable_legacy_approval_v2: false</code>{" "}
-        一类的开关。需要改一条审批条件、删掉一个没人看的报表页、给讨论区加一条古怪的可见性规则，你不再去翻管理员手册找对应配置，而是直接说明要改什么。几分钟后，AI
-        改完源码、跑通测试、重新构建并发布，线上的程序已经换成了新版本。
+        一类的开关。需要改一条审批条件、删掉一个没人看的报表页、给讨论区加一条特殊的可见性规则，你不再翻五百页说明书去查哪几个旋钮能拼出这个效果，而是直接改机器本身——向
+        AI
+        说明要变什么，几分钟后，它改完源码、跑通测试、重新构建并发布，线上已经换成了新版本。
       </p>
       <p>
-        我最近一直在反复想这件事。如果这种改动周期变成常态，软件行业里最庞大的一块中间层——
-        <strong>高度可配置的通用应用软件</strong>
-        ——存在的前提就会松动。从开源论坛、项目管理工具、商用
-        ERP，到眼下各家公司都在做的通用 Agent
-        平台，它们写下的代码库不会凭空作废，但它们的位置会变：
-        <strong>从被部署和配置的产品，退成供人和 AI 参考的 Demo。</strong>
+        这背后藏着一个结构性的变化：
+        <strong>高度可配置的通用应用软件，正在失去作为默认选项的前提。</strong>
+        过去几十年里，软件行业最庞大的中间层——论坛、工单系统、CRM、商用
+        ERP，乃至眼下各家公司都在造的通用 Agent
+        平台——本质上都是为了摊薄昂贵的开发与修改成本才长出来的。
       </p>
       <p>
-        真正留在生产环境里的软件，可能会向两端收拢：底层的
-        <strong>基础库</strong>，和顶层直接贴合具体业务的
+        当修改、验证和发布代码的周期缩到分钟级，行为配置会退回源码，外部配置收窄到凭据与部署绑定；真正留在生产环境里的软件，会向两端收拢：底层是极度稳固、跨行业通用的
+        <strong>基础库</strong>，顶层是直接按具体业务写成的
         <strong>定制系统</strong>。
       </p>
 
-      <h2>通用软件本来就是一种成本妥协</h2>
+      <h2>通用软件本来就是高交付成本的产物</h2>
       <p>
-        先说一个平时很少被挑明的前提：几乎没有任何组织，打心底里需要「通用软件」。
+        先承认一个平时很少被挑明的事实：几乎没有任何组织，打心底里想要「通用软件」。
       </p>
       <p>
         没有哪支三十人的研发团队天生适合 Jira
@@ -67,14 +71,14 @@ SESSION_SIGNING_KEY="..."`}</CodeBlock>
         里成千上万张参数表。现实中的组织彼此差别极大——审批链条不同、权限边界不同、结算口径不同，连「一条任务什么时候算完成」的习惯都不一样。
       </p>
       <p>
-        人们还是买单了，原因很简单：在过去几十年里，写代码和改代码太贵、太慢。从零开发并长期维护一套内部系统，要养一支工程师团队，承受漫长的交付周期与持续的维护成本。通用软件厂商的生意就建立在这笔账上：写一套尽量覆盖所有常见需求的核心程序，再通过插件系统、权限矩阵、自定义字段、模板引擎和海量开关，把研发成本摊薄到成千上万个客户头上，在运行期假装自己是一万套不同的软件。
+        人们还是买单了，原因很简单：过去写代码和改代码太贵、太慢。从零开发并长期维护一套贴合自身业务的内部系统，要养一支工程师团队，承受漫长的交付周期与持续的维护负担。通用软件厂商的生意就建立在这笔账上：写一套尽量覆盖所有常见需求的核心程序，再靠插件系统、权限矩阵、自定义字段、模板引擎和海量开关，把研发成本摊薄到成千上万个客户头上，在运行期假装自己是一万套不同的软件。
       </p>
       <p>
         这种妥协的代价早就摆在明面上。产品分析机构 Pendo 的 Feature Adoption
         报告统计过数百款 SaaS
         产品的使用情况，发现大约八成已开发的功能很少甚至从未被使用，真正承载约八成日常点击的，只占全部功能的
         12%
-        左右。这里面当然有一部分是低频但必要的企业能力（比如单点登录或年度审计导出），但剩下很大一块，就是为了覆盖不同客户的边角需求而不断堆叠出来的长尾开关。
+        左右。这里面当然有一部分是低频但必要的企业能力（比如单点登录或年度审计导出），但剩下很大一块，就是为了照顾不同客户的边角需求而不断堆出来的长尾开关。
       </p>
       <p>
         看看 Omnibus GitLab 的 <code>gitlab.rb.template</code>{" "}
@@ -86,12 +90,12 @@ SESSION_SIGNING_KEY="..."`}</CodeBlock>
         客户忍受着大半用不上的功能，再花大价钱去配置自己真正要用的那一小块，并不是因为通用软件更合适，只是因为自己写一套贵得多。通用软件的繁荣，本质上是高交付成本的副产品。
       </p>
 
-      <h2>行为配置退回代码</h2>
+      <h2>当修改周期缩到分钟级，行为配置退回代码</h2>
       <p>
-        如果把「配置」拆开看，软件工程里早就有过对它的准确批评。2006 年 Alex
-        Papadimouris 提出过「内部平台效应」（Inner-Platform
-        Effect）：当一个系统试图在不改代码的前提下满足一切变化，它往往会在自己内部重新造出一套更差、更慢、缺乏类型检查和调试工具的编程语言与数据库——规则引擎、工作流
-        DSL、通用属性表（EAV）都是这套思路的产物。
+        软件工程里早就有过对过度配置的准确诊断。2006 年 Alex Papadimouris
+        提出过「内部平台效应」（Inner-Platform
+        Effect）：当一个系统试图在不改代码的前提下满足一切未来变化，它往往会在自己内部重新造出一套更差、更慢、缺乏类型检查和调试工具的编程语言与数据库——规则引擎、工作流
+        DSL、通用属性表（EAV）都是同一套思路的产物。
       </p>
       <p>
         系统研究也反复印证了这种设计的代价。Tianyin Xu 等人在 ESEC/FSE 2015
@@ -138,16 +142,37 @@ SESSION_SIGNING_KEY="..."`}</CodeBlock>
         动辄几千行、改错一个参数就能在运行期静默出错的产品配置文件，并不是软件工程的自然规律，它只是「改代码太慢」时代的遗留物。
       </p>
 
-      <h2>从产品变成参考实现</h2>
+      <h2>两极收拢：基础库更硬，定制系统更轻</h2>
       <p>
-        这不等于过去几十年写下的通用软件代码一文不值。更准确地说，它们的角色在变：从「被买来长期运行的产品」，变成「供人类浏览设计、供
-        AI 读取范式的参考 Demo」。这种变化在三类典型软件上已经看得见轮廓。
+        当行为配置退回代码、按需修改软件不再昂贵，软件生态会自然向两端收拢：底层是极度稳固、跨行业共享的
+        <strong>基础库</strong>，顶层是直接贴合具体业务的
+        <strong>定制系统</strong>。
+      </p>
+      <p>
+        基础库不但不会萎缩，反而会更值钱，因为它们承担的是
+        <strong>不随客户变化、也容不得即兴发挥</strong>的那一层。
+      </p>
+      <p>
+        存储引擎的 ACID 事务、密码学与 TLS
+        实现、网络协议栈、容器与沙箱隔离、无障碍合规的 UI
+        基础组件、复式记账与高精度结算内核、各家模型接口的协议层——这些东西拼的是十几年在极端故障里磨出来的正确性与性能边界。没有人会希望
+        AI 某天顺手从零重写一个 B+
+        树存储引擎，或者临时发明一套签名校验算法。上层改得越快、越轻，脚下的地基就越需要像岩石一样稳定。
+      </p>
+      <p>
+        而在这块地基之上，「差不多够一万家公司用」的套装软件就失去了大部分必要性。过去只有大公司养得起内部工具团队，能把系统做成贴合自身流程的样子；中小团队只能买通用
+        SaaS，再回头调整自己的工作习惯去迁就软件。当定制的边际成本大幅下降，直接站在成熟基础库之上构建贴身软件，不再是大公司的特权，而会逐步成为常态。
+      </p>
+
+      <h2>中间层的重塑：从工单、ERP 到通用 Agent 平台</h2>
+      <p>
+        落在具体的软件品类上，这种向两极的收拢已经在三类典型的中间层产品上显出轮廓。
       </p>
       <ul>
         <li>
           <strong>论坛、工单与常见协作工具。</strong>
-          这类系统的数据模型和交互边界早就非常清晰——帖子、嵌套评论、状态流转、看板、通知、权限。过去一个团队架设工单或讨论区，要部署一整套庞大的开源程序，再花几天把用不上的插件关掉；现在，成熟的开源项目更像一份高质量的参考实现。AI
-          看一眼它们怎么处理并发更新、权限继承和边界状态，就能很快写出一个只包含必需页面、直接接入公司现有账号体系的定制版本。
+          这类系统的数据模型和交互边界早就非常清晰——帖子、嵌套评论、状态流转、看板、通知、权限。过去一个团队架设工单或讨论区，要部署一整套庞大的开源程序，再花几天把用不上的插件关掉；现在，AI
+          可以直接参考成熟开源项目对并发更新、权限继承和边界状态的处理方式，很快写出一个只包含必需页面、原生接入公司现有账号体系的定制版本。
         </li>
         <li>
           <strong>商用 ERP 与重型企业 SaaS。</strong>
@@ -165,47 +190,25 @@ SESSION_SIGNING_KEY="..."`}</CodeBlock>
         </li>
         <li>
           <strong>当下扎堆出现的「通用 Agent 平台」。</strong>
-          这是眼下最有意思的错位。就在编码 Agent
+          这里有一个耐人寻味的错位。就在编码 Agent
           开始瓦解「通用可配置平台」的前提时，大批团队仍然沿着旧的 SaaS
           思路，去造通用 Agent
           平台——拖拽画布、通用插件市场、多租户编排控制台、比传统 SaaS 更繁复的
           JSON
           配置。对于不懂代码的团队或者早期的想法验证，可视化画布确实降低了第一步的门槛；但一旦业务跑顺、开始长出自己的边界条件，与其在画布里绕着平台的抽象层打补丁，不如直接让编码
-          Agent
-          维护一个干净的专用服务。许多通用编排平台最后留下的最大价值，很可能是它们总结出来的交互范式和工作流模板——也就是
-          Demo。
+          Agent 维护一个干净的专用服务。
         </li>
       </ul>
       <p>
-        说一套软件变成 Demo，并不是贬低它的工程含金量。一份好的 Demo
-        浓缩了前人踩过的坑、合理的领域拆分和异常处理。改变的是它的商业形态：按人头长期收租、再附带数月实施费用的生意，会越来越难做。
+        这也顺带带来了一个挺有意思的后果：过去几十年写下的大量通用软件代码库并不会一文不值，但它们的角色在悄然改变——很多原本被买来长期部署和配置的产品，会逐渐退成供人和
+        AI 参考的
+        <strong>Demo</strong>
+        。一份好的参考实现依然浓缩了前人踩过的坑、合理的领域拆分和异常处理，只是附着在它上面的商业形态——按人头长期收租、再叠加上数月实施费用的生意——会越来越难做。
       </p>
 
-      <h2>两极：基础库与定制系统</h2>
+      <h2>真正卡住这件事的工程门槛</h2>
       <p>
-        中间层变薄之后，软件生态会往两端收拢：一端是极度通用、极度稳固的
-        <strong>基础库</strong>，另一端是直接贴合具体场景的
-        <strong>定制系统</strong>。
-      </p>
-      <p>
-        基础库不但不会萎缩，反而会更值钱，因为它们处理的层
-        <strong>不随客户变化，也容不得即兴发挥</strong>。
-      </p>
-      <p>
-        存储引擎的 ACID 事务、密码学与 TLS
-        实现、网络协议栈、容器与沙箱隔离、无障碍合规的 UI
-        基础组件、复式记账与高精度结算内核、各家模型接口的协议层——这些东西拼的是十几年在极端故障里磨出来的正确性与性能边界。没有人会希望
-        AI 某天顺手从零重写一个 B+
-        树存储引擎，或者临时发明一套签名校验算法。上层改得越快、越轻，脚下的地基就越需要像岩石一样稳定。
-      </p>
-      <p>
-        而在这块地基之上，「差不多够一万家公司用」的套装软件就失去了必要性。过去只有大公司养得起内部工具团队，能把系统做成贴合自身流程的样子；小团队只能买通用
-        SaaS，再回头调整自己的习惯去迁就软件。当定制的边际成本大幅下降，直接站在成熟基础库之上构建贴身软件，不再是大公司的特权。
-      </p>
-
-      <h2>真正卡住这件事的地方</h2>
-      <p>
-        这套推演看起来很顺，但不会一夜间发生。研究实验室 Ink &amp; Switch 在
+        这条路径说起来顺畅，但不会一夜之间发生。研究实验室 Ink &amp; Switch 在
         2025 年 6 月发表的长文《Malleable
         Software》里也提醒过同一件事：仅仅把写代码的门槛降下来，并不会自动带来可塑软件，数据孤岛、系统边界和演化成本依然都在。落到工程上，至少有三道门槛决定这件事能走多快。
       </p>
@@ -222,9 +225,7 @@ SESSION_SIGNING_KEY="..."`}</CodeBlock>
       </p>
       <p>
         <strong>人常常在看到默认方案之前，并不知道自己想要什么。</strong>
-        我在之前写「品味」的那篇里提过：很多团队买现成的通用软件，其实是在买一套经过验证的默认工作方式，因为在真正跑起来之前，自己根本答不上来流程该怎么定。通用的参考
-        Demo
-        依然要承担这个起点——先给你一个能跑的默认形状。区别在于，等你真正有了自己的判断，不必一辈子被锁死在那个模具里。
+        我在之前写「品味」的那篇里提过：很多团队买现成的通用软件，其实是在买一套经过验证的默认工作方式，因为在真正跑起来之前，自己根本答不上来流程该怎么定。现成的通用产品和参考实现依然要承担这个起点——先给你一个能跑的默认形状。区别在于，等你真正有了自己的判断，不必一辈子被锁死在那个模具里。
       </p>
 
       <h2>这套判断不成立的边界</h2>
@@ -252,26 +253,37 @@ SESSION_SIGNING_KEY="..."`}</CodeBlock>
 
       <h2>少造一点旋钮</h2>
       <p>
-        过去三十年，软件工程把相当大一部分精力花在两件事上：在一台通用机器上造出成百上千个旋钮，让它勉强适配所有人；再写厚厚的文档和实施手册，教大家这些旋钮该怎么拧。
+        旋钮和说明书本身没有原罪。只要共享网络、外部标准和责任转移还在，那些需要所有人共用同一台机器的地方，通用产品和它们的旋钮依然会留在台上。
       </p>
       <p>
-        当修改、验证并部署代码的循环被压到几分钟之内，为「假装通用」而生的旋钮就失去了大部分理由。需要共享网络、外部标准和责任转移的地方，通用产品依然会留在台上；在它们之外，中间层会慢慢变薄，退成摆在架子上的参考
-        Demo。真正留在服务器里跑的，是底下经得起考验的基础库、上面贴合具体业务的定制代码，以及一份一眼就能读完的配置文件。
+        但在它们之外，软件的默认做法正在换一种画法：不再花一半力气给一台巨型机器加装第三百个开关、再花另一半力气写手册去解释它，而是站在稳固的基础库上，按真实业务直接造一台合手的机器——行为回到代码里，配置文件终于短到一眼就能读完。
       </p>
     </>
   );
 }
 
-function SoftwareAsDemoEn() {
+function AfterGeneralSoftwareEn() {
   return (
     <>
       <p>
-        Suppose a few years from now you inherit a company's internal system:
+        For thirty years, a remarkable share of software engineering went into
+        two jobs: bolting hundreds of knobs onto a single generic machine so it
+        could pass for everyone's tool, and writing thick manuals — backed by
+        armies of implementation consultants — to explain which knobs to turn,
+        and which two will fight each other if turned together.
+      </p>
+      <p>
+        The industry got so used to this arrangement that it rarely stopped to
+        ask a simple question: if modifying the machine itself takes only a few
+        minutes, what are all those knobs still for?
+      </p>
+      <p>
+        Suppose a few years from now you inherit a company's internal system —
         issue tracking, inventory, finance approvals, and a team discussion
         board running in one place. Out of habit, you open the deployment
-        directory expecting a thousand-line YAML file or a proprietary DSL.
+        directory expecting a dense wall of switches in YAML or a proprietary
+        DSL. Instead, you find four lines:
       </p>
-      <p>Instead, you find four lines:</p>
       <CodeBlock>{`DATABASE_URL="postgres://..."
 OAUTH_CLIENT_SECRET="..."
 PAYMENT_API_KEY="..."
@@ -280,30 +292,34 @@ SESSION_SIGNING_KEY="..."`}</CodeBlock>
         No plugin registry, no workflow specification, not even an{" "}
         <code>enable_legacy_approval_v2: false</code> toggle. When an approval
         rule changes, a reporting tab goes unused, or the forum needs an odd
-        visibility constraint, you do not search an admin manual for the right
-        switch. You state the change. A few minutes later, an AI agent edits the
-        source, runs the test suite, builds a new artifact, and deploys it.
+        visibility constraint, you do not dig through a five-hundred-page manual
+        to see which combination of knobs approximates what you want. You change
+        the machine directly: tell an AI agent what changed, and a few minutes
+        later it edits the source, runs the test suite, builds a new artifact,
+        and deploys it.
       </p>
       <p>
-        I have been turning this over lately. If that edit-and-deploy loop
-        becomes ordinary, the largest middle tier of the software industry —{" "}
-        <strong>heavily configurable general-purpose applications</strong> —
-        loses the economic premise that created it. Open-source forums, issue
-        trackers, commercial ERPs, and the wave of general-purpose agent
-        platforms being built right now will not see their codebases turn
-        worthless. Their role changes instead:{" "}
+        Behind that picture sits a structural shift:{" "}
         <strong>
-          from products you deploy and configure into reference demos for people
-          and AI to read.
-        </strong>
+          heavily configurable general-purpose software is losing its place as
+          the default.
+        </strong>{" "}
+        For decades, the largest middle tier of the software industry — forums,
+        issue trackers, CRMs, commercial ERPs, and now the wave of
+        general-purpose agent platforms — existed primarily to amortize the high
+        cost of writing and changing code.
       </p>
       <p>
-        What stays running in production pulls toward two ends: dependable{" "}
+        Once modifying, testing, and shipping code shrinks to minutes,
+        behavioral configuration returns to source code and external config
+        narrows to credentials and deployment bindings. What stays running in
+        production pulls toward two ends: steady, widely shared{" "}
         <strong>foundational libraries</strong> underneath, and{" "}
-        <strong>bespoke systems</strong> built directly on top of them.
+        <strong>bespoke systems</strong> built directly around a specific
+        organization on top.
       </p>
 
-      <h2>General software was always a cost compromise</h2>
+      <h2>General software was a product of expensive delivery</h2>
       <p>
         Start with a plain fact that enterprise marketing rarely puts up front:
         almost no organization actually wants general-purpose software.
@@ -351,7 +367,7 @@ SESSION_SIGNING_KEY="..."`}</CodeBlock>
         of general-purpose software was a byproduct of expensive delivery.
       </p>
 
-      <h2>Behavioral configuration moves back into code</h2>
+      <h2>When changes take minutes, behavioral config returns to code</h2>
       <p>
         Software engineering has known for a long time what happens when
         configuration tries to stand in for code. In 2006 Alex Papadimouris
@@ -431,24 +447,59 @@ SESSION_SIGNING_KEY="..."`}</CodeBlock>
         slow.
       </p>
 
-      <h2>From deployed product to reference demo</h2>
+      <h2>
+        Pulling toward two poles: harder foundations, lighter bespoke builds
+      </h2>
       <p>
-        None of this renders decades of general-purpose software useless. It
-        changes what the code is for: from a product you rent and configure into
-        a reference implementation that humans inspect for design ideas and AI
-        reads for domain patterns. The outline of that shift is already visible
-        in three categories.
+        Once behavioral configuration moves back into code and adapting software
+        stops being expensive, the software stack pulls toward two ends: steady,
+        widely shared <strong>foundational libraries</strong> at the bottom, and{" "}
+        <strong>bespoke systems</strong> built around a specific team at the
+        top.
+      </p>
+      <p>
+        Foundational libraries do not shrink under this shift; they become more
+        valuable, because they govern layers that{" "}
+        <strong>
+          do not vary by customer and cannot tolerate improvisation.
+        </strong>
+      </p>
+      <p>
+        ACID storage engines, cryptography and TLS, network stacks, container
+        and sandbox isolation, accessible UI primitives, double-entry ledger
+        kernels, reliable model-provider protocol layers — these earn their keep
+        through years of hardening against subtle failure modes. Nobody wants an
+        agent improvising a B-tree or a signature verifier from scratch on a
+        Tuesday afternoon. The faster the top layer changes, the more rigid the
+        foundation underneath has to be.
+      </p>
+      <p>
+        Above that foundation, software designed to be merely adequate for ten
+        thousand companies loses much of its justification. Bespoke internal
+        tools used to be a privilege of large technology companies with
+        dedicated platform teams; everyone else bought generic SaaS and bent
+        their habits to fit. As the marginal cost of custom code falls, building
+        directly on mature primitives stops being reserved for the largest
+        organizations.
+      </p>
+
+      <h2>
+        What happens to the middle layer: trackers, ERPs, and agent platforms
+      </h2>
+      <p>
+        Across concrete product categories, the thinning of that middle layer is
+        already visible in three places.
       </p>
       <ul>
         <li>
           <strong>Forums, issue trackers, and internal CRUD tools.</strong>{" "}
           Their data models and boundaries — threads, nested comments, state
           machines, boards, permissions, notifications — are thoroughly mapped.
-          Rather than deploying a sprawling monolith and spending days disabling
-          half its modules, a mature open-source tracker becomes a high-signal
-          reference. An agent can inspect how it handles race conditions or
-          permission inheritance, then build a minimal custom tool wired
-          directly into your own authentication and data layer.
+          Rather than deploying a sprawling open-source monolith and spending
+          days disabling half its modules, an agent can study how mature
+          projects handle race conditions or permission inheritance and build a
+          minimal custom tool wired straight into your own authentication and
+          data layer.
         </li>
         <li>
           <strong>Commercial ERPs and heavy enterprise SaaS.</strong> In
@@ -478,47 +529,17 @@ SESSION_SIGNING_KEY="..."`}</CodeBlock>
           help non-technical teams get started or sketch an early prototype.
           Once a workflow matures and develops its own edge cases, fighting a
           generic canvas makes less sense than letting a coding agent maintain a
-          small dedicated service. For many of these platforms, the lasting
-          value may turn out to be the patterns they demonstrate — as demos.
+          small dedicated service.
         </li>
       </ul>
       <p>
-        Calling a codebase a demo is not an insult. A good demo encodes years of
-        edge cases and proves how a domain fits together. What erodes is the
-        business model around it: per-seat rent paired with months of
-        implementation consulting.
-      </p>
-
-      <h2>Two poles: foundational libraries and bespoke builds</h2>
-      <p>
-        As the middle layer thins, software settles toward two ends: steady,
-        widely shared <strong>foundational libraries</strong> at the bottom, and{" "}
-        <strong>bespoke systems</strong> tailored to a specific organization at
-        the top.
-      </p>
-      <p>
-        Foundational libraries do not shrink under this shift; they become more
-        valuable, because they govern layers that{" "}
-        <strong>
-          do not vary by customer and cannot tolerate improvisation.
-        </strong>
-      </p>
-      <p>
-        ACID storage engines, cryptography and TLS, network stacks, container
-        and sandbox isolation, accessible UI primitives, double-entry ledger
-        kernels, reliable model-provider protocol layers — these earn their keep
-        through years of hardening against subtle failure modes. Nobody wants an
-        agent improvising a B-tree or a signature verifier from scratch on a
-        Tuesday afternoon. The faster the top layer changes, the more rigid the
-        foundation underneath has to be.
-      </p>
-      <p>
-        Above that foundation, software designed to be merely adequate for ten
-        thousand companies loses its appeal. Bespoke internal tools used to be a
-        privilege of large technology companies with dedicated platform teams;
-        everyone else bought generic SaaS and bent their habits to fit. As the
-        marginal cost of custom code falls, building directly on mature
-        primitives stops being reserved for the largest organizations.
+        One notable side effect follows from this: decades of general-purpose
+        codebases do not become worthless, they simply drift into a different
+        role. Many products built to be deployed and configured end up serving
+        mostly as reference <strong>demos</strong> for people and AI to read. A
+        good reference implementation still encodes years of edge cases and
+        domain boundaries; what erodes is the business model built around
+        per-seat rent and months of implementation consulting.
       </p>
 
       <h2>What still holds this back</h2>
@@ -553,10 +574,9 @@ SESSION_SIGNING_KEY="..."`}</CodeBlock>
         </strong>{" "}
         As I wrote earlier about taste, teams often adopt off-the-shelf software
         precisely because they have not yet decided how their process should
-        work. Generic software has always acted as a teacher. Reference demos
-        will still supply that initial shape; the difference is that once a team
-        forms its own judgment, it no longer has to stay inside someone else's
-        mold.
+        work. Generic products and reference implementations still serve as a
+        starting shape; the difference is that once a team forms its own
+        judgment, it no longer has to stay inside someone else's mold.
       </p>
 
       <h2>Where this argument does not hold</h2>
@@ -598,24 +618,24 @@ SESSION_SIGNING_KEY="..."`}</CodeBlock>
 
       <h2>Building fewer knobs</h2>
       <p>
-        For thirty years, a large share of software engineering went into adding
-        hundreds of knobs to one generic machine so it could pass for everyone's
-        tool, and writing thick manuals explaining which knob did what.
+        There is nothing inherently wrong with knobs or manuals. Wherever shared
+        networks, external standards, or transferred liability require different
+        parties to run on the same machine, general products and their switches
+        will stay.
       </p>
       <p>
-        Once modifying, verifying, and shipping code takes minutes, most of the
-        knobs invented to simulate generality lose their job. Where shared
-        networks, external standards, or transferred liability matter, general
-        products will stay. Almost everywhere else, the middle layer thins into
-        reference demos on the shelf — leaving dependable foundations
-        underneath, bespoke code on top, and a config file short enough to read
-        at a glance.
+        Everywhere else, the default way to build software is shifting: less
+        effort spent bolting a three-hundredth toggle onto a monolith and
+        writing a new chapter of the manual to explain it, and more spent
+        building a plain, fit-for-purpose system straight on top of dependable
+        foundations — with behavior back in code, and a config file short enough
+        to read at a glance.
       </p>
     </>
   );
 }
 
-export const softwareAsDemo = definePost("software-as-demo", {
-  zh: SoftwareAsDemoZh,
-  en: SoftwareAsDemoEn,
+export const afterGeneralSoftware = definePost("after-general-software", {
+  zh: AfterGeneralSoftwareZh,
+  en: AfterGeneralSoftwareEn,
 });
