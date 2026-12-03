@@ -33,8 +33,10 @@ export function ModeToggle() {
   return (
     <DropdownMenu>
       <DropdownMenuTrigger
-        render={<Button variant="ghost" size="icon-sm" />}
+        render={<Button variant="ghost" size="icon" />}
         aria-label={t("theme.label")}
+        title={t("theme.label")}
+        className="text-muted-foreground"
       >
         <Icon />
       </DropdownMenuTrigger>
@@ -46,7 +48,7 @@ export function ModeToggle() {
           }}
         >
           {themes.map((value) => (
-            <DropdownMenuRadioItem key={value} value={value}>
+            <DropdownMenuRadioItem key={value} value={value} closeOnClick>
               {t(labels[value])}
             </DropdownMenuRadioItem>
           ))}

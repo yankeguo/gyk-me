@@ -7,7 +7,7 @@
  * The two bodies carry the same argument, not the same sentences.
  */
 
-import type { Post } from "./posts";
+import { definePost } from "./posts";
 
 function HtmlAsInterfaceZh() {
   return (
@@ -425,20 +425,7 @@ function HtmlAsInterfaceEn() {
   );
 }
 
-export const htmlAsInterface: Post = {
-  slug: "html-as-interface",
-  date: "2026-11-03",
-  locales: {
-    zh: {
-      title: "把 HTML 当作接口",
-      summary:
-        "构想一种适合 AI Agent 访问的网页：内容和操作都由基础 HTML 完整表达，CSS 与 JavaScript 只做增强。人保留直接、可修正的基础交互，BrowserMCP 等工具驱动的 Agent 也不必在视觉线索中猜测。不是另做一个 Agent 版，而是让同一个页面成为双方共用的接口。",
-    },
-    en: {
-      title: "HTML Is the Interface",
-      summary:
-        "A web page suited to AI agents can express its content and operations completely in basic HTML, with CSS and JavaScript as enhancements. People keep direct, correctable interactions, while agents using tools such as BrowserMCP need not infer everything from visual cues. Not a separate agent edition, but one page serving as an interface for both.",
-    },
-  },
-  Body: { zh: HtmlAsInterfaceZh, en: HtmlAsInterfaceEn },
-};
+export const htmlAsInterface = definePost("html-as-interface", {
+  zh: HtmlAsInterfaceZh,
+  en: HtmlAsInterfaceEn,
+});

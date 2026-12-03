@@ -25,8 +25,8 @@ export function LocaleSwitcher() {
       hrefLang={languageTags[target]}
       aria-label={t("lang.switch")}
       className={cn(
-        buttonVariants({ variant: "ghost", size: "sm" }),
-        "px-2 text-muted-foreground",
+        buttonVariants({ variant: "ghost", size: "default" }),
+        "text-muted-foreground px-2.5 font-mono text-xs tracking-wide",
       )}
     >
       {t("lang.label")}

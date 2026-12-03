@@ -11,7 +11,7 @@
  * sentences.
  */
 
-import type { Post } from "./posts";
+import { definePost } from "./posts";
 
 function RandomRoomZh() {
   return (
@@ -337,20 +337,7 @@ function RandomRoomEn() {
   );
 }
 
-export const randomRoom: Post = {
-  slug: "random-room",
-  date: "2026-09-28",
-  locales: {
-    zh: {
-      title: "随机房间",
-      summary:
-        "写完《品味》后的一个梦：家里有个每次打开都不一样的房间，场景几个一组，组内只差一点点，而在每一组里选出最好的那个，是我谋生的手段。选择一旦被记录，就会变成下一版的默认，品味在被使用的那一刻就开始被收割。能被学走的是偏好，学不走的是承诺，以及哪些东西根本不是选项。",
-    },
-    en: {
-      title: "The Random Room",
-      summary:
-        "A dream I had after writing Taste: a room at home that shows a different scene each time it opens, in groups that barely differ, and picking the best of each group is how I make a living. A choice that gets recorded becomes the next default, so taste starts being harvested the moment it is used. What can be learned is a preference. What cannot is a commitment, or the line between options and what is not an option at all.",
-    },
-  },
-  Body: { zh: RandomRoomZh, en: RandomRoomEn },
-};
+export const randomRoom = definePost("random-room", {
+  zh: RandomRoomZh,
+  en: RandomRoomEn,
+});

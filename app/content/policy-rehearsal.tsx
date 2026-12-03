@@ -12,7 +12,7 @@
  * argument, not the same sentences.
  */
 
-import type { Post } from "./posts";
+import { definePost } from "./posts";
 
 function PolicyRehearsalZh() {
   return (
@@ -558,20 +558,7 @@ function PolicyRehearsalEn() {
   );
 }
 
-export const policyRehearsal: Post = {
-  slug: "policy-rehearsal",
-  date: "2026-10-02",
-  locales: {
-    zh: {
-      title: "给政策一次彩排",
-      summary:
-        "好心的政策常常适得其反：人们会把新规则当成一道题，按自己的利益去解，而最先调整好的总是资源最多的一方，成本最后又落回想保护的人身上。我设想用 AI 搭一个政策彩排平台，让模型扮演政策触及的各种身份，包括执行者、中介和专门找漏洞的红队，在落地之前先跑一遍，看谁会绕路、成本落在谁身上，再修改条文。它是压力测试，不是预言。",
-    },
-    en: {
-      title: "A Rehearsal for Policy",
-      summary:
-        "Well-meant policies keep backfiring: people treat a new rule as a problem to solve for their own advantage, the best-resourced adjust first, and the costs drift back onto the people the rule meant to protect. I propose rehearsing policy with AI: models play the people it touches, including enforcers, intermediaries, and a red team hunting for loopholes, so drafters can see who takes the detour and where the costs land before revising the text. It is a stress test, not a prophecy.",
-    },
-  },
-  Body: { zh: PolicyRehearsalZh, en: PolicyRehearsalEn },
-};
+export const policyRehearsal = definePost("policy-rehearsal", {
+  zh: PolicyRehearsalZh,
+  en: PolicyRehearsalEn,
+});

@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 import { Link, type MetaArgs } from "react-router";
 
-import type { Post } from "~/content/posts";
+import { posts, type Post } from "~/content/posts";
 import { formatDate } from "~/lib/format-date";
 import { localeFromPathname, localizePath, siteName } from "~/lib/i18n";
 import { documentMeta } from "~/lib/meta";
@@ -22,6 +22,51 @@ export function postMeta(post: Post) {
   };
 }
 
+function PostPager({ slug }: { slug: string }) {
+  const locale = useLocale();
+  const t = useTranslate();
+  const index = posts.findIndex((item) => item.slug === slug);
+  if (index === -1) return null;
+
+  const newer = index > 0 ? posts[index - 1] : undefined;
+  const older = index < posts.length - 1 ? posts[index + 1] : undefined;
+  if (!newer && !older) return null;
+
+  return (
+    <nav
+      aria-label={t("home.writing")}
+      className="border-border/75 mt-14 grid gap-4 border-t pt-6 sm:grid-cols-2"
+    >
+      {newer ? (
+        <Link
+          to={localizePath(`/posts/${newer.slug}`, locale)}
+          className="group flex flex-col items-start gap-1 rounded-sm py-1 transition-colors"
+        >
+          <span className="text-muted-foreground font-mono text-[11px] tracking-wider uppercase">
+            ← {t("post.newer")}
+          </span>
+          <span className="font-heading group-hover:text-primary text-[0.9375rem] leading-snug font-medium tracking-tight transition-colors">
+            {newer.locales[locale].title}
+          </span>
+        </Link>
+      ) : null}
+      {older ? (
+        <Link
+          to={localizePath(`/posts/${older.slug}`, locale)}
+          className="group flex flex-col items-start gap-1 rounded-sm py-1 transition-colors sm:col-start-2 sm:items-end sm:text-right"
+        >
+          <span className="text-muted-foreground font-mono text-[11px] tracking-wider uppercase">
+            {t("post.older")} →
+          </span>
+          <span className="font-heading group-hover:text-primary text-[0.9375rem] leading-snug font-medium tracking-tight transition-colors">
+            {older.locales[locale].title}
+          </span>
+        </Link>
+      ) : null}
+    </nav>
+  );
+}
+
 /**
  * The article shell — title, date, summary, prose — shared by every post.
  * `children` is the footnote, which belongs to the route rather than to the
@@ -39,18 +84,22 @@ export function PostArticle({
   const Body = post.Body[locale];
 
   return (
-    <article className="mx-auto max-w-3xl px-4 py-16">
-      <header className="flex flex-col gap-3 border-b pb-8">
+    <article className="mx-auto max-w-[44rem] px-5 pt-8 pb-20 sm:px-6 sm:pt-12">
+      <div className="mb-7">
+        <PostBackLink />
+      </div>
+
+      <header className="border-border/75 flex flex-col gap-3.5 border-b pb-8">
         <time
           dateTime={post.date}
           className="text-muted-foreground font-mono text-xs tracking-wide tabular-nums"
         >
           {formatDate(post.date, locale)}
         </time>
-        <h1 className="font-heading text-3xl font-medium tracking-tight text-balance sm:text-4xl">
+        <h1 className="font-heading text-3xl leading-[1.18] font-medium tracking-tight text-balance sm:text-[2.25rem]">
           {title}
         </h1>
-        <p className="text-muted-foreground w-full text-base leading-relaxed text-pretty">
+        <p className="text-muted-foreground w-full text-[1.03125rem] leading-relaxed text-pretty">
           {summary}
         </p>
       </header>
@@ -59,8 +108,12 @@ export function PostArticle({
         <Body />
       </div>
 
+      <PostPager slug={post.slug} />
+
       {children ? (
-        <footer className="mt-12 border-t pt-6">{children}</footer>
+        <footer className="border-border/75 mt-8 border-t pt-6">
+          {children}
+        </footer>
       ) : null}
     </article>
   );
@@ -74,9 +127,10 @@ export function PostBackLink() {
   return (
     <Link
       to={localizePath("/", locale)}
-      className="text-muted-foreground hover:text-primary font-mono text-xs tracking-wide transition-colors"
+      className="text-muted-foreground hover:text-primary inline-flex items-center gap-1.5 font-mono text-xs tracking-wide transition-colors"
     >
-      ← {t("post.back")}
+      <span aria-hidden="true">←</span>
+      <span>{t("post.back")}</span>
     </Link>
   );
 }

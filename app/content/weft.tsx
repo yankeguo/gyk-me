@@ -8,7 +8,7 @@
 
 import { createElement } from "react";
 
-import type { Post } from "./posts";
+import { definePost } from "./posts";
 
 /**
  * Built with `createElement` so a formatter cannot insert a whitespace text
@@ -489,20 +489,7 @@ func (c *component) Entries() []weft.Entry { return []weft.Entry{weft.Use[*Clien
   );
 }
 
-export const weft: Post = {
-  slug: "weft",
-  date: "2026-09-14",
-  locales: {
-    zh: {
-      title: "纬线：一次把组合前移到构建期的尝试",
-      summary:
-        "我试着用编译期组合替掉运行期配置，让一个场景对应一个二进制。范式讲得通，代码也跑得起来，但我最终停在这里：它不错，只是太早。",
-    },
-    en: {
-      title: "Weft: an attempt to move composition to build time",
-      summary:
-        "I tried to replace runtime configuration with compile-time composition, one binary per scenario. The paradigm held and the code ran, but I stopped — not because it was wrong, because it was early.",
-    },
-  },
-  Body: { zh: WeftZh, en: WeftEn },
-};
+export const weft = definePost("weft", {
+  zh: WeftZh,
+  en: WeftEn,
+});

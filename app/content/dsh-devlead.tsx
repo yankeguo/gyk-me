@@ -7,7 +7,7 @@
  * argument in their own words rather than translating each other.
  */
 
-import type { Post } from "./posts";
+import { definePost } from "./posts";
 
 function DshDevleadZh() {
   return (
@@ -541,20 +541,7 @@ function DshDevleadEn() {
   );
 }
 
-export const dshDevlead: Post = {
-  slug: "dsh-devlead",
-  date: "2026-11-16",
-  locales: {
-    zh: {
-      title: "dsh-devlead：把多仓库调度放回普通会话",
-      summary:
-        "dsh-devlead 是一个普通 DSH 会话加一条只属于人的开关：打开后它把活派给真实、可打开接管的子会话，自己默认不动手写代码。这篇写我为什么这么设计，通知怎么把 lead 叫醒，v0.2.3 多了什么，以及它现在仍然做不好的地方。",
-    },
-    en: {
-      title: "dsh-devlead: Orchestration in Ordinary Sessions",
-      summary:
-        "dsh-devlead is an ordinary DSH Session with a switch only a human can flip. Once it is on, the lead dispatches work to real Sessions you can open and take over, and does not implement anything itself. This is why it is built that way, how notifications wake the lead, what v0.2.3 added, and what still does not work.",
-    },
-  },
-  Body: { zh: DshDevleadZh, en: DshDevleadEn },
-};
+export const dshDevlead = definePost("dsh-devlead", {
+  zh: DshDevleadZh,
+  en: DshDevleadEn,
+});

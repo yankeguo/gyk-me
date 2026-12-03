@@ -136,7 +136,7 @@ export function ErrorBoundary({ error }: Route.ErrorBoundaryProps) {
   }
 
   return (
-    <main className="mx-auto flex max-w-3xl flex-col items-start gap-4 px-4 py-24">
+    <main className="mx-auto flex max-w-[44rem] flex-col items-start gap-4 px-5 py-24 sm:px-6">
       <h1 className="font-heading text-3xl font-semibold tracking-tight">
         {message}
       </h1>

@@ -7,7 +7,7 @@
  * two bodies make the same argument in their own words.
  */
 
-import type { Post } from "./posts";
+import { definePost } from "./posts";
 
 function DshInfiniGoalZh() {
   return (
@@ -486,20 +486,7 @@ function DshInfiniGoalEn() {
   );
 }
 
-export const dshInfiniGoal: Post = {
-  slug: "dsh-infini-goal",
-  date: "2026-11-16",
-  locales: {
-    zh: {
-      title: "dsh-infini-goal：无限目标，也需要节奏",
-      summary:
-        "dsh-infini-goal 把官方 dsh-goal 的自动续跑改成没有轮次上限、有最小触发间隔和静默时段的长期目标。这篇写它为什么先解决节奏再谈无限，续跑状态怎么落进会话，模型能做什么、不能做什么，以及一直跑下去的代价。",
-    },
-    en: {
-      title: "dsh-infini-goal: Endless Goals Need Pacing",
-      summary:
-        "dsh-infini-goal reworks the official DSH goal into a long-running objective with no round cap, a minimum interval, and quiet windows. This is why pacing comes before endlessness, how continuation state lives in the Session, what the model may and may not do, and what running indefinitely actually costs.",
-    },
-  },
-  Body: { zh: DshInfiniGoalZh, en: DshInfiniGoalEn },
-};
+export const dshInfiniGoal = definePost("dsh-infini-goal", {
+  zh: DshInfiniGoalZh,
+  en: DshInfiniGoalEn,
+});

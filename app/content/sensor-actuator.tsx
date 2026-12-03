@@ -8,7 +8,7 @@
  * the English is written as English, not as a gloss.
  */
 
-import type { Post } from "./posts";
+import { definePost } from "./posts";
 
 function SensorActuatorZh() {
   return (
@@ -311,20 +311,7 @@ function SensorActuatorEn() {
   );
 }
 
-export const sensorActuator: Post = {
-  slug: "sensor-actuator",
-  date: "2026-09-15",
-  locales: {
-    zh: {
-      title: "传感器与执行器",
-      summary:
-        "我做了很多年的技术乐观主义者。让我开始害怕的不是工作被替代，而是另一件事：当智能变得足够便宜、足够快、随时在场，人会不会从主体降格为 AI 的传感器与执行器。",
-    },
-    en: {
-      title: "Sensor and Actuator",
-      summary:
-        "I was a technology optimist for years. What frightens me is not that AI takes the work. It is that cheap, fast, always-present intelligence demotes the person from subject to the AI's sensors and actuators.",
-    },
-  },
-  Body: { zh: SensorActuatorZh, en: SensorActuatorEn },
-};
+export const sensorActuator = definePost("sensor-actuator", {
+  zh: SensorActuatorZh,
+  en: SensorActuatorEn,
+});

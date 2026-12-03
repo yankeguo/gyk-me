@@ -11,7 +11,7 @@
  * two bodies carry the same argument, not the same sentences.
  */
 
-import type { Post } from "./posts";
+import { definePost } from "./posts";
 
 function TasteZh() {
   return (
@@ -574,20 +574,7 @@ function TasteEn() {
   );
 }
 
-export const taste: Post = {
-  slug: "taste",
-  date: "2026-09-27",
-  locales: {
-    zh: {
-      title: "品味",
-      summary:
-        "当选项本身变得廉价，选择就成了价值所在。工业化把普通工业品的价格压到了成本附近，AI 正在对普通的智能做同样的事。仍然标得上价的，是在充裕中做出的选择：做什么、不做什么、什么算完成。这种选择就是品味。它并不消耗效率，而是决定效率生产出来的东西还有没有价格。",
-    },
-    en: {
-      title: "Taste",
-      summary:
-        "When options get cheap, the value is in the choosing. Industrialization pushed ordinary goods down to cost, and AI is doing the same to ordinary intelligence. What still carries a price is the choice made under abundance: what to make, what to leave out, what counts as done. That choosing is taste. It does not spend efficiency; it decides whether what efficiency produces still has a price.",
-    },
-  },
-  Body: { zh: TasteZh, en: TasteEn },
-};
+export const taste = definePost("taste", {
+  zh: TasteZh,
+  en: TasteEn,
+});
