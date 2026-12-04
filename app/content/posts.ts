@@ -33,6 +33,21 @@ export type Post = PostSummary & {
 
 /** Newest first — the order the index renders them in. */
 const postEntries = {
+  "ai-at-home": {
+    date: "2026-12-05",
+    locales: {
+      zh: {
+        title: "家门以内的 AI",
+        summary:
+          "Qwen4-35B-A3B 把原生视频理解、百万上下文和低激活成本装进了消费级主机。今天拦住 AI 进入普通家庭的，越来越不是模型够不够聪明，而是家门这道信任边界。像公共交通之外的私家车一样，一台留在局域网里的本地 AI 盒子，能接住家庭监控记忆、冰箱与厨房管理、老人照护这些云端不敢也算不拢账的日常琐事，让 AI 从效率软件走向真正的普惠。这篇把背后的隐私逻辑、技术拐点，以及离「家用电器」还差的四道门槛一起理清楚。",
+      },
+      en: {
+        title: "AI Behind the Front Door",
+        summary:
+          "Qwen4-35B-A3B packs native video understanding, a million-token context, and tiny active compute onto consumer hardware. What keeps AI out of ordinary homes is increasingly not intelligence, but the trust boundary of the front door. Like the private car alongside public transit, a local AI box inside the home unlocks intimate, continuous scenarios — spatial memory over home cameras, kitchen and fridge tracking, private elder care — that cloud services cannot safely or economically touch. This essay lays out the privacy boundary, the current inflection point, and the four gaps still separating local AI from a true home appliance.",
+      },
+    },
+  },
   "after-general-software": {
     date: "2026-12-03",
     locales: {

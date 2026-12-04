@@ -17,6 +17,7 @@ import {
  */
 export default [
   index("routes/home.tsx"),
+  route("posts/ai-at-home", "routes/post.ai-at-home.tsx"),
   route(
     "posts/after-general-software",
     "routes/post.after-general-software.tsx",
@@ -31,6 +32,7 @@ export default [
   route("posts/sensor-actuator", "routes/post.sensor-actuator.tsx"),
   ...prefix("zh", [
     index("routes/zh/home.tsx"),
+    route("posts/ai-at-home", "routes/zh/post.ai-at-home.tsx"),
     route(
       "posts/after-general-software",
       "routes/zh/post.after-general-software.tsx",
