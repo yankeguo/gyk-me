@@ -50,32 +50,16 @@ export function HomePage() {
             <span aria-hidden="true" className="text-border select-none">
               ·
             </span>
-            <span className="inline-flex flex-wrap items-center gap-x-3 gap-y-1">
-              <a
-                href="/smime.pem"
-                title={t("smime.certificate")}
-                className="text-muted-foreground/80 hover:text-foreground -my-1 inline-flex items-center py-1 font-mono text-xs tracking-wide underline-offset-4 transition-colors hover:underline"
-              >
-                S/MIME
-              </a>
-              <a
-                href="/gpg.asc"
-                title={t("gpg.publicKey")}
-                className="text-muted-foreground/80 hover:text-foreground -my-1 inline-flex items-center py-1 font-mono text-xs tracking-wide underline-offset-4 transition-colors hover:underline"
-              >
-                GPG
-              </a>
-              <a
-                href="https://github.com/sponsors/yankeguo"
-                target="_blank"
-                rel="noreferrer"
-                aria-label={t("sponsor.link")}
-                title={t("sponsor.link")}
-                className="text-muted-foreground/80 hover:text-foreground -my-1 inline-flex items-center py-1 font-mono text-xs tracking-wide underline-offset-4 transition-colors hover:underline"
-              >
-                {t("sponsor.label")}
-              </a>
-            </span>
+            <a
+              href="https://github.com/sponsors/yankeguo"
+              target="_blank"
+              rel="noreferrer"
+              aria-label={t("sponsor.link")}
+              title={t("sponsor.link")}
+              className="text-muted-foreground/80 hover:text-foreground -my-1 inline-flex items-center py-1 font-mono text-xs tracking-wide underline-offset-4 transition-colors hover:underline"
+            >
+              {t("sponsor.label")}
+            </a>
           </div>
         </div>
       </section>
