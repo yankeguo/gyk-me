@@ -14,6 +14,12 @@ export const defaultLocale: Locale = "en";
 /** Chinese lives under `/zh`; English is the unprefixed default locale. */
 const localePrefixes: Partial<Record<Locale, string>> = { zh: "/zh" };
 
+/** Native display names shown in the language selector menu. */
+export const localeNames: Record<Locale, string> = {
+  en: "English",
+  zh: "中文",
+};
+
 /** BCP 47 tags for `<html lang>` and `hreflang`. */
 export const languageTags: Record<Locale, string> = {
   en: "en",
@@ -96,8 +102,7 @@ const en = {
   "theme.light": "Light",
   "theme.dark": "Dark",
   "theme.system": "System",
-  "lang.label": "中文",
-  "lang.switch": "Switch to Chinese",
+  "lang.label": "Language",
   "posts.empty": "Nothing published yet.",
   "sponsor.label": "Sponsor",
   "sponsor.link": "Sponsor on GitHub",
@@ -132,8 +137,7 @@ const zh: Record<MessageKey, string> = {
   "theme.light": "亮色",
   "theme.dark": "深色",
   "theme.system": "跟随系统",
-  "lang.label": "English",
-  "lang.switch": "切换到英文",
+  "lang.label": "语言",
   "posts.empty": "还没有发布任何文章。",
   "sponsor.label": "赞助",
   "sponsor.link": "在 GitHub 上赞助",
