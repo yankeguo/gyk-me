@@ -137,18 +137,25 @@ export function ErrorBoundary({ error }: Route.ErrorBoundaryProps) {
 
   return (
     <main className="mx-auto flex max-w-[44rem] flex-col items-start gap-4 px-5 py-24 sm:px-6">
-      <h1 className="font-heading text-3xl font-semibold tracking-tight">
-        {message}
-      </h1>
-      <p className="text-muted-foreground">{details}</p>
-      <Link to={localizePath("/", locale)} className={cn(buttonVariants())}>
-        {t("error.back")}
-      </Link>
-      {stack ? (
-        <pre className="w-full overflow-x-auto rounded-sm border p-4 text-xs">
-          <code>{stack}</code>
-        </pre>
-      ) : null}
+      <div className="editorial-surface flex w-full flex-col items-start gap-4 rounded-3xl p-8 sm:p-10">
+        <h1 className="font-heading display-article font-semibold tracking-tight">
+          {message}
+        </h1>
+        <p className="text-muted-foreground text-base leading-relaxed">
+          {details}
+        </p>
+        <Link
+          to={localizePath("/", locale)}
+          className={cn(buttonVariants(), "mt-2 rounded-full px-5")}
+        >
+          {t("error.back")}
+        </Link>
+        {stack ? (
+          <pre className="bg-muted mt-4 w-full overflow-x-auto rounded-xl border p-4 text-xs">
+            <code>{stack}</code>
+          </pre>
+        ) : null}
+      </div>
     </main>
   );
 }

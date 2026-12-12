@@ -1,10 +1,11 @@
 /**
- * GitHub lives here on purpose: a quiet mark at the edge of the footer, with
- * the sponsor link beside it, not a call to action competing with the page.
+ * Quiet editorial colophon at the edge of the page: brand mark, back-to-top
+ * shortcut on articles, and sponsor + GitHub links.
  */
+import { ArrowUp, Heart } from "lucide-react";
 import { useLocation } from "react-router";
 
-import { stripLocale } from "~/lib/i18n";
+import { siteEmail, stripLocale } from "~/lib/i18n";
 import { useTranslate } from "~/lib/use-i18n";
 
 function GithubMark({ className }: { className?: string }) {
@@ -26,46 +27,61 @@ export function SiteFooter() {
   const isPost = stripLocale(pathname).startsWith("/posts/");
 
   return (
-    <footer className="border-border/75 border-t">
-      <div className="text-muted-foreground mx-auto flex max-w-[44rem] items-center justify-between gap-4 px-5 py-7 sm:px-6">
-        <div className="flex items-center gap-3">
-          <span className="font-mono text-xs tracking-wide">gyk.me</span>
-          {isPost ? (
-            <>
-              <span aria-hidden="true" className="text-border select-none">
-                ·
-              </span>
-              <button
-                type="button"
-                onClick={() => window.scrollTo({ top: 0 })}
-                className="hover:text-foreground focus-visible:ring-ring/50 rounded-sm px-1 py-0.5 font-mono text-xs tracking-wide transition-colors focus-visible:ring-2 focus-visible:outline-none"
-              >
-                ↑ {t("post.top")}
-              </button>
-            </>
-          ) : null}
-        </div>
-        <div className="-mr-1 flex items-center gap-2.5">
-          <a
-            href="https://github.com/sponsors/yankeguo"
-            target="_blank"
-            rel="noreferrer"
-            aria-label={t("sponsor.link")}
-            title={t("sponsor.link")}
-            className="hover:text-foreground px-1 py-0.5 font-mono text-xs tracking-wide underline-offset-4 transition-colors hover:underline"
-          >
-            {t("sponsor.label")}
-          </a>
-          <a
-            href="https://github.com/yankeguo"
-            target="_blank"
-            rel="noreferrer"
-            aria-label="GitHub"
-            title="GitHub"
-            className="text-muted-foreground/65 hover:text-foreground focus-visible:ring-ring/50 rounded-md p-1.5 transition-colors focus-visible:ring-2 focus-visible:outline-none"
-          >
-            <GithubMark className="size-4" />
-          </a>
+    <footer className="mt-8 pb-10">
+      <div className="mx-auto max-w-[68rem] px-5 sm:px-6">
+        <div className="border-border/70 text-muted-foreground flex flex-wrap items-center justify-between gap-4 border-t pt-8">
+          <div className="flex flex-wrap items-center gap-3">
+            <span className="font-heading text-foreground/90 text-sm font-semibold tracking-tight">
+              gyk.me
+            </span>
+            <span aria-hidden="true" className="text-border select-none">
+              ·
+            </span>
+            <a
+              href={`mailto:${siteEmail}`}
+              className="hover:text-primary font-mono text-xs tracking-wide transition-colors"
+            >
+              {siteEmail}
+            </a>
+            {isPost ? (
+              <>
+                <span aria-hidden="true" className="text-border select-none">
+                  ·
+                </span>
+                <button
+                  type="button"
+                  onClick={() => window.scrollTo({ top: 0 })}
+                  className="bg-secondary/80 hover:bg-accent hover:text-foreground focus-visible:ring-ring/50 inline-flex items-center gap-1 rounded-full px-3 py-1 font-mono text-xs tracking-wide transition-colors focus-visible:ring-2 focus-visible:outline-none"
+                >
+                  <ArrowUp className="size-3" aria-hidden="true" />
+                  <span>{t("post.top")}</span>
+                </button>
+              </>
+            ) : null}
+          </div>
+          <div className="flex items-center gap-2">
+            <a
+              href="https://github.com/sponsors/yankeguo"
+              target="_blank"
+              rel="noreferrer"
+              aria-label={t("sponsor.link")}
+              title={t("sponsor.link")}
+              className="border-border/80 bg-card/80 hover:border-primary/40 hover:text-primary inline-flex items-center gap-1.5 rounded-full border px-3.5 py-1.5 font-mono text-xs tracking-wide transition-colors"
+            >
+              <Heart className="text-primary size-3.5" aria-hidden="true" />
+              <span>{t("sponsor.label")}</span>
+            </a>
+            <a
+              href="https://github.com/yankeguo"
+              target="_blank"
+              rel="noreferrer"
+              aria-label="GitHub"
+              title="GitHub"
+              className="border-border/80 bg-card/80 text-muted-foreground hover:border-primary/40 hover:text-foreground focus-visible:ring-ring/50 inline-flex size-8 items-center justify-center rounded-full border transition-colors focus-visible:ring-2 focus-visible:outline-none"
+            >
+              <GithubMark className="size-4" />
+            </a>
+          </div>
         </div>
       </div>
     </footer>

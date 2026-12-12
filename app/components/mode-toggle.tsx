@@ -33,14 +33,16 @@ export function ModeToggle() {
   return (
     <DropdownMenu>
       <DropdownMenuTrigger
-        render={<Button variant="ghost" size="icon" />}
+        render={
+          <Button variant="ghost" size="icon-sm" className="rounded-full" />
+        }
         aria-label={t("theme.label")}
         title={t("theme.label")}
-        className="text-muted-foreground"
+        className="text-muted-foreground hover:text-foreground"
       >
         <Icon />
       </DropdownMenuTrigger>
-      <DropdownMenuContent align="end" className="min-w-36">
+      <DropdownMenuContent align="end" className="min-w-36 rounded-xl">
         <DropdownMenuRadioGroup
           value={theme}
           onValueChange={(value) => {

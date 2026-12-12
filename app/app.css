@@ -6,12 +6,10 @@
 
 @theme inline {
   /*
-   * Local faces only, in the order a browser should walk them.
-   * ui-sans-serif / -apple-system / Segoe UI cover the platform UI face.
-   * Named Latin faces come before any CJK family: PingFang, YaHei, and
-   * Songti also contain Latin, and would otherwise take English with them.
-   * Han text then resolves to the gothic or songti the OS already ships.
-   * Emoji faces close each list; the text faces do not carry color emoji.
+   * Local editorial faces in the order a browser should walk them.
+   * `ui-serif` resolves to Apple New York on macOS/iOS, followed by Iowan Old
+   * Style, Georgia, and CJK songti faces. Named Latin faces precede CJK faces
+   * so English stays in Latin glyphs while Han characters take Songti/PingFang.
    */
   --font-sans:
     ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui,
@@ -21,25 +19,30 @@
     "Noto Sans SC", "Source Han Sans SC", "WenQuanYi Micro Hei", sans-serif,
     "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
   --font-serif:
-    "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, Cambria,
-    "Noto Serif", "Liberation Serif", "Times New Roman", "Songti SC", STSong,
-    SimSun, "宋体", "Noto Serif CJK SC", "Noto Serif SC", "Source Han Serif SC",
-    serif, "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji";
+    ui-serif, "New York", "Iowan Old Style", "Palatino Linotype", Palatino,
+    Georgia, Cambria, "Noto Serif", "Liberation Serif", "Songti SC", STSong,
+    "Noto Serif CJK SC", "Noto Serif SC", "Source Han Serif SC", SimSun, "宋体",
+    serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol",
+    "Noto Color Emoji";
   --font-heading: var(--font-serif);
   --font-mono:
     ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Cascadia Mono",
     "Liberation Mono", "DejaVu Sans Mono", "Courier New", "PingFang SC",
     "Microsoft YaHei UI", "Noto Sans CJK SC", "WenQuanYi Micro Hei", monospace,
     "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji";
-  --default-transition-duration: 120ms;
-  --default-transition-timing-function: cubic-bezier(0.2, 0, 0, 1);
-  --shadow-sm: 0 1px 1px oklch(0.28 0.02 50 / 0.05);
+  --default-transition-duration: 180ms;
+  --default-transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  --shadow-sm:
+    0 1px 2px oklch(0.22 0.02 45 / 0.05),
+    0 2px 6px -2px oklch(0.22 0.02 45 / 0.06);
   --shadow-md:
-    0 1px 2px oklch(0.28 0.02 50 / 0.06),
-    0 10px 18px -14px oklch(0.28 0.02 50 / 0.14);
+    0 2px 4px oklch(0.22 0.02 45 / 0.04),
+    0 14px 32px -16px oklch(0.22 0.02 45 / 0.14);
   --shadow-lg:
-    0 1px 2px oklch(0.28 0.02 50 / 0.06),
-    0 16px 28px -18px oklch(0.28 0.02 50 / 0.18);
+    0 4px 10px oklch(0.22 0.02 45 / 0.05),
+    0 24px 48px -20px oklch(0.22 0.02 45 / 0.18);
+  --color-editorial-teal: var(--editorial-teal);
+  --color-editorial-ochre: var(--editorial-ochre);
   --color-sidebar-ring: var(--sidebar-ring);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
@@ -71,87 +74,115 @@
   --color-card: var(--card);
   --color-foreground: var(--foreground);
   --color-background: var(--background);
-  --radius-sm: calc(var(--radius) * 0.6);
-  --radius-md: calc(var(--radius) * 0.8);
+  --radius-sm: calc(var(--radius) * 0.55);
+  --radius-md: calc(var(--radius) * 0.78);
   --radius-lg: var(--radius);
-  --radius-xl: calc(var(--radius) * 1.4);
-  --radius-2xl: calc(var(--radius) * 1.8);
-  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-xl: calc(var(--radius) * 1.35);
+  --radius-2xl: calc(var(--radius) * 1.75);
+  --radius-3xl: calc(var(--radius) * 2.15);
   --radius-4xl: calc(var(--radius) * 2.6);
 }
 
 /*
- * Paper and ink, with one oxidized-copper accent.
- * Light is warm stone; dark is warm charcoal, not blue-black.
- * Radius stays small so controls read as instruments, not pills.
+ * Sunlit independent magazine palette.
+ * Light: warm cotton cream, espresso ink, persimmon vermilion, botanical teal.
+ * Dark: velvety midnight slate-indigo, warm ivory ink, glowing apricot coral.
  */
 :root {
-  --background: oklch(0.965 0.012 88);
-  --foreground: oklch(0.25 0.02 55);
-  --card: oklch(0.98 0.008 90);
-  --card-foreground: oklch(0.25 0.02 55);
-  --popover: oklch(0.985 0.008 90);
-  --popover-foreground: oklch(0.25 0.02 55);
-  --primary: oklch(0.42 0.078 46);
-  --primary-foreground: oklch(0.97 0.01 90);
-  --secondary: oklch(0.94 0.012 85);
-  --secondary-foreground: oklch(0.28 0.02 55);
-  --muted: oklch(0.935 0.012 85);
-  --muted-foreground: oklch(0.45 0.022 58);
-  --accent: oklch(0.93 0.016 75);
-  --accent-foreground: oklch(0.26 0.02 55);
-  --destructive: oklch(0.5 0.15 28);
-  --border: oklch(0.86 0.016 78);
-  --input: oklch(0.86 0.016 78);
-  --ring: oklch(0.5 0.07 48);
-  --chart-1: oklch(0.42 0.078 46);
-  --chart-2: oklch(0.56 0.06 62);
-  --chart-3: oklch(0.38 0.04 55);
-  --chart-4: oklch(0.68 0.04 80);
-  --chart-5: oklch(0.32 0.03 50);
-  --radius: 0.2rem;
-  --sidebar: oklch(0.955 0.012 88);
-  --sidebar-foreground: oklch(0.25 0.02 55);
-  --sidebar-primary: oklch(0.42 0.078 46);
-  --sidebar-primary-foreground: oklch(0.97 0.01 90);
-  --sidebar-accent: oklch(0.93 0.016 75);
-  --sidebar-accent-foreground: oklch(0.26 0.02 55);
-  --sidebar-border: oklch(0.86 0.016 78);
-  --sidebar-ring: oklch(0.5 0.07 48);
+  color-scheme: light;
+  --in-oklab: ;
+  --background: oklch(0.976 0.009 84);
+  --foreground: oklch(0.21 0.02 45);
+  --card: oklch(0.996 0.004 86);
+  --card-foreground: oklch(0.21 0.02 45);
+  --popover: oklch(0.996 0.004 86);
+  --popover-foreground: oklch(0.21 0.02 45);
+  --primary: oklch(0.51 0.165 32);
+  --primary-foreground: oklch(0.985 0.006 85);
+  --secondary: oklch(0.942 0.015 80);
+  --secondary-foreground: oklch(0.26 0.022 45);
+  --muted: oklch(0.944 0.014 82);
+  --muted-foreground: oklch(0.45 0.022 52);
+  --accent: oklch(0.935 0.024 68);
+  --accent-foreground: oklch(0.22 0.02 45);
+  --editorial-teal: oklch(0.43 0.075 186);
+  --editorial-ochre: oklch(0.75 0.125 78);
+  --destructive: oklch(0.5 0.16 26);
+  --border: oklch(0.875 0.016 74);
+  --input: oklch(0.875 0.016 74);
+  --ring: oklch(0.55 0.16 32);
+  --chart-1: oklch(0.51 0.165 32);
+  --chart-2: oklch(0.43 0.075 186);
+  --chart-3: oklch(0.75 0.125 78);
+  --chart-4: oklch(0.32 0.03 255);
+  --chart-5: oklch(0.62 0.09 48);
+  --radius: 0.85rem;
+  --sidebar: oklch(0.965 0.01 84);
+  --sidebar-foreground: oklch(0.21 0.02 45);
+  --sidebar-primary: oklch(0.51 0.165 32);
+  --sidebar-primary-foreground: oklch(0.985 0.006 85);
+  --sidebar-accent: oklch(0.935 0.024 68);
+  --sidebar-accent-foreground: oklch(0.22 0.02 45);
+  --sidebar-border: oklch(0.875 0.016 74);
+  --sidebar-ring: oklch(0.55 0.16 32);
+  --page-glow-warm: oklch(0.86 0.085 68 / 0.24);
+  --page-glow-cool: oklch(0.86 0.045 184 / 0.16);
+  --surface-sheen: oklch(1 0 0 / 0.72);
+}
+
+@supports (background: linear-gradient(in oklab, white, black)) {
+  :root {
+    --in-oklab: in oklab;
+  }
 }
 
 .dark {
-  --background: oklch(0.22 0.012 60);
-  --foreground: oklch(0.93 0.014 88);
-  --card: oklch(0.26 0.012 60);
-  --card-foreground: oklch(0.93 0.014 88);
-  --popover: oklch(0.27 0.014 60);
-  --popover-foreground: oklch(0.93 0.014 88);
-  --primary: oklch(0.74 0.08 62);
-  --primary-foreground: oklch(0.22 0.02 55);
-  --secondary: oklch(0.3 0.012 60);
-  --secondary-foreground: oklch(0.93 0.014 88);
-  --muted: oklch(0.29 0.012 60);
-  --muted-foreground: oklch(0.74 0.018 75);
-  --accent: oklch(0.32 0.018 58);
-  --accent-foreground: oklch(0.93 0.014 88);
-  --destructive: oklch(0.7 0.14 28);
-  --border: oklch(0.93 0.014 80 / 14%);
-  --input: oklch(0.93 0.014 80 / 16%);
-  --ring: oklch(0.7 0.075 62);
-  --chart-1: oklch(0.74 0.08 62);
-  --chart-2: oklch(0.62 0.05 70);
-  --chart-3: oklch(0.5 0.04 55);
-  --chart-4: oklch(0.82 0.04 85);
-  --chart-5: oklch(0.4 0.03 50);
-  --sidebar: oklch(0.24 0.012 60);
-  --sidebar-foreground: oklch(0.93 0.014 88);
-  --sidebar-primary: oklch(0.74 0.08 62);
-  --sidebar-primary-foreground: oklch(0.22 0.02 55);
-  --sidebar-accent: oklch(0.32 0.018 58);
-  --sidebar-accent-foreground: oklch(0.93 0.014 88);
-  --sidebar-border: oklch(0.93 0.014 80 / 14%);
-  --sidebar-ring: oklch(0.7 0.075 62);
+  color-scheme: dark;
+  --background: oklch(0.165 0.016 258);
+  --foreground: oklch(0.935 0.012 85);
+  --card: oklch(0.212 0.017 256);
+  --card-foreground: oklch(0.935 0.012 85);
+  --popover: oklch(0.228 0.018 256);
+  --popover-foreground: oklch(0.935 0.012 85);
+  --primary: oklch(0.73 0.145 38);
+  --primary-foreground: oklch(0.18 0.02 40);
+  --secondary: oklch(0.258 0.018 255);
+  --secondary-foreground: oklch(0.925 0.012 85);
+  --muted: oklch(0.245 0.017 255);
+  --muted-foreground: oklch(0.745 0.018 80);
+  --accent: oklch(0.278 0.024 252);
+  --accent-foreground: oklch(0.94 0.012 85);
+  --editorial-teal: oklch(0.74 0.08 180);
+  --editorial-ochre: oklch(0.79 0.115 78);
+  --destructive: oklch(0.7 0.15 28);
+  --border: oklch(0.92 0.014 82 / 12%);
+  --input: oklch(0.92 0.014 82 / 16%);
+  --ring: oklch(0.73 0.145 38);
+  --chart-1: oklch(0.73 0.145 38);
+  --chart-2: oklch(0.74 0.08 180);
+  --chart-3: oklch(0.79 0.115 78);
+  --chart-4: oklch(0.65 0.04 255);
+  --chart-5: oklch(0.68 0.09 48);
+  --sidebar: oklch(0.19 0.016 258);
+  --sidebar-foreground: oklch(0.935 0.012 85);
+  --sidebar-primary: oklch(0.73 0.145 38);
+  --sidebar-primary-foreground: oklch(0.18 0.02 40);
+  --sidebar-accent: oklch(0.278 0.024 252);
+  --sidebar-accent-foreground: oklch(0.94 0.012 85);
+  --sidebar-border: oklch(0.92 0.014 82 / 12%);
+  --sidebar-ring: oklch(0.73 0.145 38);
+  --page-glow-warm: oklch(0.55 0.12 38 / 0.14);
+  --page-glow-cool: oklch(0.52 0.075 186 / 0.12);
+  --surface-sheen: oklch(1 0 0 / 0.06);
+  --shadow-sm:
+    0 1px 2px oklch(0.05 0.01 260 / 0.35),
+    0 4px 10px -4px oklch(0.05 0.01 260 / 0.45);
+  --shadow-md:
+    0 2px 6px oklch(0.05 0.01 260 / 0.35),
+    0 18px 36px -18px oklch(0.05 0.01 260 / 0.6);
+  --shadow-lg:
+    0 6px 14px oklch(0.05 0.01 260 / 0.4),
+    0 28px 56px -20px oklch(0.05 0.01 260 / 0.72);
 }
 
 @layer base {
@@ -160,7 +191,7 @@
   }
   html {
     @apply bg-background font-sans;
-    scroll-padding-top: 4.5rem;
+    scroll-padding-top: 5.5rem;
     text-rendering: optimizeLegibility;
   }
   @media (prefers-reduced-motion: no-preference) {
@@ -170,39 +201,259 @@
   }
   body {
     @apply bg-background text-foreground;
+    background-image:
+      radial-gradient(
+        48rem 34rem at 88% -4%,
+        var(--page-glow-warm),
+        transparent 72%
+      ),
+      radial-gradient(
+        42rem 30rem at 8% 12%,
+        var(--page-glow-cool),
+        transparent 70%
+      );
+    background-repeat: no-repeat;
   }
   button:not(:disabled),
   [role="button"]:not(:disabled) {
     cursor: pointer;
   }
   ::selection {
-    background: color-mix(in oklch, var(--primary) 24%, transparent);
+    background: color-mix(in oklab, var(--primary) 22%, transparent);
   }
-  /* Utilities win over this, so controls that draw their own ring stay single. */
   :where(a):focus-visible {
     outline: 2px solid var(--ring);
-    outline-offset: 2px;
+    outline-offset: 3px;
   }
 }
 
-/**
- * Article prose. Hand-written so type size and the copper accent stay on the
- * theme tokens. Colours follow light and dark with the rest of the site.
+/*
+ * Editorial surfaces & tactile shapes.
+ * `corner-shape: squircle` upgrades rounded corners progressively in
+ * supporting browsers while falling back cleanly to border-radius.
+ */
+.editorial-surface {
+  background: var(--card);
+  border: 1px solid color-mix(in oklab, var(--border) 78%, transparent);
+  box-shadow:
+    inset 0 1px 0 var(--surface-sheen),
+    var(--shadow-sm);
+  corner-shape: squircle;
+}
+
+.editorial-header-bar {
+  background: color-mix(in oklab, var(--card) 82%, transparent);
+  border: 1px solid color-mix(in oklab, var(--border) 72%, transparent);
+  box-shadow:
+    inset 0 1px 0 var(--surface-sheen),
+    var(--shadow-md);
+}
+
+/*
+ * Native CSS scroll-driven reading progress bar.
+ * Browsers without `animation-timeline: scroll()` fall back to the lightweight
+ * JS listener in `SiteHeader`.
+ */
+@keyframes reading-progress-grow {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+.reading-progress-track {
+  position: fixed;
+  inset-block-start: 0;
+  inset-inline: 0;
+  z-index: 50;
+  height: 3px;
+  pointer-events: none;
+  background: transparent;
+}
+
+.reading-progress-fill {
+  height: 100%;
+  width: 100%;
+  transform-origin: 0 50%;
+  transform: scaleX(0);
+  background: linear-gradient(
+    to right var(--in-oklab),
+    var(--primary),
+    var(--editorial-ochre)
+  );
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: scroll()) {
+    .reading-progress-fill {
+      animation: reading-progress-grow auto linear;
+      animation-timeline: scroll(root block);
+    }
+  }
+}
+
+/*
+ * Editorial essay cards on the home page.
+ * Container-aware, stretched-link interaction with focus drawn on the card
+ * root rather than the inner heading link.
+ */
+.essay-card {
+  position: relative;
+  overflow: hidden;
+  border-radius: 1.5rem;
+  corner-shape: squircle;
+  container-type: inline-size;
+  background: var(--card);
+  border: 1px solid color-mix(in oklab, var(--border) 78%, transparent);
+  box-shadow:
+    inset 0 1px 0 var(--surface-sheen),
+    var(--shadow-sm);
+  transition:
+    border-color 220ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 260ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 260ms cubic-bezier(0.22, 1, 0.36, 1);
+
+  & a.card-link {
+    outline: none;
+  }
+
+  & a.card-link::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+  }
+
+  &:has(a.card-link:focus-visible) {
+    outline: 2px solid var(--ring);
+    outline-offset: 3px;
+  }
+
+  &:has(a.card-link:hover) {
+    border-color: color-mix(in oklab, var(--primary) 38%, var(--border));
+    box-shadow:
+      inset 0 1px 0 var(--surface-sheen),
+      var(--shadow-lg);
+  }
+
+  & .essay-cover-img {
+    transition: transform 520ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    &:has(a.card-link:hover) {
+      transform: translateY(-3px);
+    }
+
+    &:has(a.card-link:hover) .essay-cover-img {
+      transform: scale(1.035);
+    }
+  }
+}
+
+.essay-card-grid {
+  display: grid;
+  height: 100%;
+  grid-template-rows: auto 1fr;
+}
+
+@container (min-width: 44rem) {
+  .essay-card-lead > .essay-card-grid,
+  .essay-card-split > .essay-card-grid {
+    grid-template-rows: 1fr;
+    grid-template-columns: minmax(0, 1.32fr) minmax(0, 1fr);
+    align-items: stretch;
+  }
+
+  .essay-card-lead > .essay-card-grid > .essay-cover-frame,
+  .essay-card-split > .essay-card-grid > .essay-cover-frame {
+    height: 100%;
+    aspect-ratio: auto;
+    min-height: 21rem;
+  }
+
+  .essay-card-lead > .essay-card-grid > .essay-card-body {
+    padding: 2.25rem 2.25rem 2rem;
+  }
+
+  .essay-card-split > .essay-card-grid > .essay-card-body {
+    padding: 1.75rem 2rem;
+  }
+}
+
+.essay-card-pager {
+  display: grid;
+  grid-template-rows: 1fr;
+  border-radius: 1.15rem;
+}
+
+.essay-card-pager-newer {
+  grid-template-columns: 7rem minmax(0, 1fr);
+}
+
+.essay-card-pager-older {
+  grid-template-columns: minmax(0, 1fr) 7rem;
+}
+
+/*
+ * Hero illustration frame on the article page.
+ */
+.hero-cover-frame {
+  overflow: hidden;
+  border-radius: 1.5rem;
+  corner-shape: squircle;
+  background: var(--muted);
+  border: 1px solid color-mix(in oklab, var(--border) 78%, transparent);
+  box-shadow: var(--shadow-lg);
+}
+
+/*
+ * Display title scale capped at <= 2.5x min so 200% browser zoom stays compliant.
+ */
+.display-masthead {
+  font-size: clamp(2.15rem, 1.55rem + 2.2vw, 3.35rem);
+  line-height: 1.08;
+}
+
+.display-article {
+  font-size: clamp(1.95rem, 1.4rem + 2vw, 3rem);
+  line-height: 1.14;
+}
+
+/*
+ * Article prose. Warm, unhurried reading measure with clear hierarchy.
  */
 .post {
-  @apply text-[1.0125rem] leading-[1.78];
+  @apply text-[1.035rem] leading-[1.86];
   text-wrap: pretty;
+  overflow-wrap: break-word;
 
   & > * + * {
-    @apply mt-4.5;
+    @apply mt-5;
   }
 
   h2 {
-    @apply font-heading mt-12 mb-3 text-[1.35rem] leading-snug font-medium tracking-tight text-balance;
+    @apply font-heading mt-14 mb-4 text-[1.45rem] leading-snug font-semibold tracking-tight text-balance;
+    display: flex;
+    align-items: baseline;
+    gap: 0.65rem;
+  }
+
+  h2::before {
+    content: "";
+    flex: none;
+    width: 0.45rem;
+    height: 0.45rem;
+    border-radius: 9999px;
+    background: var(--primary);
+    transform: translateY(-0.18em);
+    opacity: 0.85;
   }
 
   h3 {
-    @apply font-heading mt-8 mb-2 text-[1.0625rem] leading-snug font-medium tracking-tight text-balance;
+    @apply font-heading mt-9 mb-2.5 text-[1.125rem] leading-snug font-semibold tracking-tight text-balance;
   }
 
   strong {
@@ -214,12 +465,11 @@
   }
 
   /*
-   * Block layout, not flex. Flex items are blockified, so a list item never
-   * keeps `display: list-item` and its marker disappears.
+   * Block layout, not flex, so list items keep `display: list-item` and markers.
    */
   ul,
   ol {
-    @apply pl-5;
+    @apply pl-5.5;
   }
 
   ul {
@@ -231,31 +481,49 @@
   }
 
   li + li {
-    @apply mt-2;
+    @apply mt-2.5;
   }
 
   li::marker {
-    @apply text-muted-foreground/80;
+    color: color-mix(in oklab, var(--primary) 72%, var(--muted-foreground));
   }
 
   blockquote {
-    @apply border-primary/45 bg-muted/45 text-foreground/85 rounded-r-sm border-l-2 py-2.5 pr-4 pl-4;
+    @apply text-foreground/90 my-7 rounded-2xl border px-5 py-4 sm:px-6 sm:py-5;
+    background: color-mix(in oklab, var(--card) 72%, var(--accent));
+    border-color: color-mix(in oklab, var(--primary) 24%, var(--border));
+    border-inline-start-width: 3px;
+    border-inline-start-color: var(--primary);
   }
 
   hr {
-    @apply border-border/75 my-10 border-t;
+    border: 0;
+    height: 1px;
+    margin-block: 3rem;
+    background: linear-gradient(
+      to right var(--in-oklab),
+      transparent,
+      var(--border) 25%,
+      var(--border) 75%,
+      transparent
+    );
   }
 
   code {
-    @apply bg-muted/90 border-border/50 rounded-sm border px-1.5 py-0.5 font-mono text-[0.84em] wrap-anywhere;
+    @apply rounded-md border px-1.5 py-0.5 font-mono text-[0.84em] wrap-anywhere;
+    background: color-mix(in oklab, var(--muted) 86%, var(--card));
+    border-color: color-mix(in oklab, var(--border) 70%, transparent);
   }
 
   pre {
-    @apply bg-card border-border/80 overflow-x-auto rounded-sm border p-4 shadow-sm sm:p-5;
+    @apply my-6 overflow-x-auto rounded-2xl border p-5 sm:p-6;
+    background: var(--card);
+    border-color: color-mix(in oklab, var(--border) 82%, transparent);
+    box-shadow: var(--shadow-sm);
   }
 
   pre code {
-    @apply border-0 bg-transparent p-0 text-[0.8125rem] leading-relaxed wrap-normal whitespace-pre;
+    @apply border-0 bg-transparent p-0 text-[0.835rem] leading-[1.7] wrap-normal whitespace-pre;
   }
 }
 
@@ -279,12 +547,25 @@
   position: fixed;
   top: 0.75rem;
   left: 0.75rem;
-  z-index: 50;
+  z-index: 60;
   width: auto;
   height: auto;
   margin: 0;
   overflow: visible;
   clip-path: none;
   white-space: normal;
-  @apply bg-background text-foreground rounded-md px-3 py-2 font-mono text-xs tracking-wide shadow-md;
+  @apply bg-card text-foreground rounded-full border px-4 py-2 font-mono text-xs tracking-wide shadow-md;
+}
+
+@media (forced-colors: active) {
+  .essay-card,
+  .editorial-surface,
+  .editorial-header-bar,
+  .hero-cover-frame {
+    border: 1px solid CanvasText;
+  }
+
+  .reading-progress-fill {
+    background: Highlight;
+  }
 }

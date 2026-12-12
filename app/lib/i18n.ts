@@ -77,12 +77,21 @@ export function canonicalPath(pathname: string): string {
   return pathname.endsWith("/") ? pathname : `${pathname}/`;
 }
 
+export function formatReadingTime(minutes: number, locale: Locale): string {
+  return locale === "zh" ? `约 ${minutes} 分钟` : `${minutes} min read`;
+}
+
 const en = {
   "site.name": "Y.-K. Guo",
   "meta.home.title": "Y.-K. Guo",
   "meta.home.description": "Y.-K. Guo — projects, notes, and experiments.",
-  "home.tagline": "Projects, notes, and experiments.",
-  "home.writing": "Writing",
+  "home.kicker": "Personal Journal",
+  "home.tagline":
+    "Essays and field notes on software, AI, tools, and the choices that remain human.",
+  "home.writing": "Essays",
+  "home.latest": "Latest",
+  "home.readEssay": "Read essay",
+  "home.archive": "More essays",
   "theme.label": "Theme",
   "theme.light": "Light",
   "theme.dark": "Dark",
@@ -92,9 +101,10 @@ const en = {
   "posts.empty": "Nothing published yet.",
   "sponsor.label": "Sponsor",
   "sponsor.link": "Sponsor on GitHub",
-  "post.back": "All posts",
+  "post.back": "All essays",
   "post.newer": "Newer",
   "post.older": "Older",
+  "post.continue": "Continue reading",
   "post.top": "Back to top",
   "skip.content": "Skip to content",
   loading: "Loading…",
@@ -110,9 +120,14 @@ export type MessageKey = keyof typeof en;
 const zh: Record<MessageKey, string> = {
   "site.name": "Y.-K. Guo",
   "meta.home.title": "Y.-K. Guo",
-  "meta.home.description": "Y.-K. Guo 的个人站点 —— 项目、笔记与一些尝试。",
-  "home.tagline": "项目、笔记与一些尝试。",
-  "home.writing": "文章",
+  "meta.home.description":
+    "Y.-K. Guo 的个人站点 —— 关于软件、AI、工具与人的随笔。",
+  "home.kicker": "个人随笔",
+  "home.tagline": "关于软件、AI、工具，以及那些依然属于人的判断与选择。",
+  "home.writing": "全部文章",
+  "home.latest": "最新一篇",
+  "home.readEssay": "阅读全文",
+  "home.archive": "更多文章",
   "theme.label": "主题",
   "theme.light": "亮色",
   "theme.dark": "深色",
@@ -123,8 +138,9 @@ const zh: Record<MessageKey, string> = {
   "sponsor.label": "赞助",
   "sponsor.link": "在 GitHub 上赞助",
   "post.back": "全部文章",
-  "post.newer": "较新",
-  "post.older": "较早",
+  "post.newer": "较新一篇",
+  "post.older": "较早一篇",
+  "post.continue": "继续阅读",
   "post.top": "回到顶部",
   "skip.content": "跳到正文",
   loading: "加载中…",

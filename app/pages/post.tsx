@@ -1,23 +1,31 @@
+import { ArrowLeft, ArrowRight } from "lucide-react";
 import type { ReactNode } from "react";
 import { Link, type MetaArgs } from "react-router";
 
-import { posts, type Post } from "~/content/posts";
+import { coverDimensions, posts, type Post } from "~/content/posts";
 import { formatDate } from "~/lib/format-date";
-import { localeFromPathname, localizePath, siteName } from "~/lib/i18n";
+import {
+  formatReadingTime,
+  localeFromPathname,
+  localizePath,
+  siteName,
+} from "~/lib/i18n";
 import { documentMeta } from "~/lib/meta";
 import { useLocale, useTranslate } from "~/lib/use-i18n";
 
 /** `meta` for a post route. The same function serves both locales. */
 export function postMeta(post: Post) {
   return ({ location }: MetaArgs) => {
-    const { title, summary } =
-      post.locales[localeFromPathname(location.pathname)];
+    const locale = localeFromPathname(location.pathname);
+    const { title, summary, coverAlt } = post.locales[locale];
 
     return documentMeta({
       title: `${title} — ${siteName}`,
       description: summary,
       type: "article",
       published: post.date,
+      image: post.cover,
+      imageAlt: coverAlt,
     });
   };
 }
@@ -33,42 +41,99 @@ function PostPager({ slug }: { slug: string }) {
   if (!newer && !older) return null;
 
   return (
-    <nav
-      aria-label={t("home.writing")}
-      className="border-border/75 mt-14 grid gap-4 border-t pt-6 sm:grid-cols-2"
+    <section
+      aria-label={t("post.continue")}
+      className="mx-auto mt-16 max-w-[54rem]"
     >
-      {newer ? (
-        <Link
-          to={localizePath(`/posts/${newer.slug}`, locale)}
-          className="group flex flex-col items-start gap-1 rounded-sm py-1 transition-colors"
-        >
-          <span className="text-muted-foreground font-mono text-[11px] tracking-wider uppercase">
-            ← {t("post.newer")}
-          </span>
-          <span className="font-heading group-hover:text-primary text-[0.9375rem] leading-snug font-medium tracking-tight transition-colors">
-            {newer.locales[locale].title}
-          </span>
-        </Link>
-      ) : null}
-      {older ? (
-        <Link
-          to={localizePath(`/posts/${older.slug}`, locale)}
-          className="group flex flex-col items-start gap-1 rounded-sm py-1 transition-colors sm:col-start-2 sm:items-end sm:text-right"
-        >
-          <span className="text-muted-foreground font-mono text-[11px] tracking-wider uppercase">
-            {t("post.older")} →
-          </span>
-          <span className="font-heading group-hover:text-primary text-[0.9375rem] leading-snug font-medium tracking-tight transition-colors">
-            {older.locales[locale].title}
-          </span>
-        </Link>
-      ) : null}
-    </nav>
+      <div className="mb-5 flex items-center gap-4">
+        <span className="text-muted-foreground font-mono text-xs tracking-widest uppercase">
+          {t("post.continue")}
+        </span>
+        <div aria-hidden="true" className="bg-border/75 h-px flex-1" />
+      </div>
+
+      <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
+        {newer ? (
+          <article className="essay-card essay-card-pager essay-card-pager-newer group items-stretch">
+            <div className="bg-muted overflow-hidden">
+              <img
+                src={newer.cover}
+                alt=""
+                width={coverDimensions.width}
+                height={coverDimensions.height}
+                loading="lazy"
+                decoding="async"
+                className="essay-cover-img h-full w-full object-cover"
+              />
+            </div>
+            <div className="flex flex-col justify-center gap-1.5 p-4">
+              <span className="text-editorial-teal inline-flex items-center gap-1 font-mono text-[0.7rem] font-medium tracking-wider uppercase">
+                <ArrowLeft className="size-3" aria-hidden="true" />
+                <span>{t("post.newer")}</span>
+              </span>
+              <h3 className="font-heading text-[1rem] leading-snug font-semibold tracking-tight text-balance">
+                <Link
+                  to={localizePath(`/posts/${newer.slug}`, locale)}
+                  className="card-link group-hover:text-primary transition-colors"
+                >
+                  {newer.locales[locale].title}
+                </Link>
+              </h3>
+              <time
+                dateTime={newer.date}
+                className="text-muted-foreground font-mono text-[0.7rem] tabular-nums"
+              >
+                {formatDate(newer.date, locale)}
+              </time>
+            </div>
+          </article>
+        ) : (
+          <div aria-hidden="true" className="hidden sm:block" />
+        )}
+
+        {older ? (
+          <article className="essay-card essay-card-pager essay-card-pager-older group items-stretch">
+            <div className="flex flex-col justify-center gap-1.5 p-4 text-right">
+              <span className="text-editorial-teal inline-flex items-center justify-end gap-1 font-mono text-[0.7rem] font-medium tracking-wider uppercase">
+                <span>{t("post.older")}</span>
+                <ArrowRight className="size-3" aria-hidden="true" />
+              </span>
+              <h3 className="font-heading text-[1rem] leading-snug font-semibold tracking-tight text-balance">
+                <Link
+                  to={localizePath(`/posts/${older.slug}`, locale)}
+                  className="card-link group-hover:text-primary transition-colors"
+                >
+                  {older.locales[locale].title}
+                </Link>
+              </h3>
+              <time
+                dateTime={older.date}
+                className="text-muted-foreground font-mono text-[0.7rem] tabular-nums"
+              >
+                {formatDate(older.date, locale)}
+              </time>
+            </div>
+            <div className="bg-muted overflow-hidden">
+              <img
+                src={older.cover}
+                alt=""
+                width={coverDimensions.width}
+                height={coverDimensions.height}
+                loading="lazy"
+                decoding="async"
+                className="essay-cover-img h-full w-full object-cover"
+              />
+            </div>
+          </article>
+        ) : null}
+      </div>
+    </section>
   );
 }
 
 /**
- * The article shell — title, date, summary, prose — shared by every post.
+ * The article shell — editorial header, wide hero cover artwork, prose, and
+ * visual prev/next cards — shared by every post.
  * `children` is the footnote, which belongs to the route rather than to the
  * shell: a post's links are its own.
  */
@@ -80,38 +145,68 @@ export function PostArticle({
   children?: ReactNode;
 }) {
   const locale = useLocale();
-  const { title, summary } = post.locales[locale];
+  const { title, summary, tag, readingMinutes, coverAlt } =
+    post.locales[locale];
   const Body = post.Body[locale];
 
   return (
-    <article className="mx-auto max-w-[44rem] px-5 pt-8 pb-20 sm:px-6 sm:pt-12">
-      <div className="mb-7">
-        <PostBackLink />
+    <article className="mx-auto max-w-[60rem] px-5 pt-8 pb-16 sm:px-6 sm:pt-12 sm:pb-20">
+      <div className="mx-auto max-w-[43rem]">
+        <div className="mb-8">
+          <PostBackLink />
+        </div>
+
+        <header className="flex flex-col gap-4">
+          <div className="flex flex-wrap items-center gap-2.5 font-mono text-xs">
+            <span className="bg-editorial-teal/12 text-editorial-teal rounded-full px-3 py-0.5 font-medium tracking-wide">
+              {tag}
+            </span>
+            <time
+              dateTime={post.date}
+              className="text-muted-foreground tabular-nums"
+            >
+              {formatDate(post.date, locale)}
+            </time>
+            <span aria-hidden="true" className="text-border select-none">
+              ·
+            </span>
+            <span className="text-muted-foreground">
+              {formatReadingTime(readingMinutes, locale)}
+            </span>
+          </div>
+
+          <h1 className="font-heading display-article font-semibold tracking-tight text-balance">
+            {title}
+          </h1>
+
+          <p className="text-muted-foreground text-[1.06rem] leading-[1.72] text-pretty sm:text-[1.125rem]">
+            {summary}
+          </p>
+        </header>
       </div>
 
-      <header className="border-border/75 flex flex-col gap-3.5 border-b pb-8">
-        <time
-          dateTime={post.date}
-          className="text-muted-foreground font-mono text-xs tracking-wide tabular-nums"
-        >
-          {formatDate(post.date, locale)}
-        </time>
-        <h1 className="font-heading text-3xl leading-[1.18] font-medium tracking-tight text-balance sm:text-[2.25rem]">
-          {title}
-        </h1>
-        <p className="text-muted-foreground w-full text-[1.03125rem] leading-relaxed text-pretty">
-          {summary}
-        </p>
-      </header>
+      <figure className="mx-auto mt-9 max-w-[54rem] sm:mt-11">
+        <div className="hero-cover-frame aspect-[16/9] w-full">
+          <img
+            src={post.cover}
+            alt={coverAlt}
+            width={coverDimensions.width}
+            height={coverDimensions.height}
+            fetchPriority="high"
+            decoding="async"
+            className="h-full w-full object-cover"
+          />
+        </div>
+      </figure>
 
-      <div className="post mt-10">
+      <div className="post mx-auto mt-11 max-w-[43rem] sm:mt-13">
         <Body />
       </div>
 
       <PostPager slug={post.slug} />
 
       {children ? (
-        <footer className="border-border/75 mt-8 border-t pt-6">
+        <footer className="border-border/75 mx-auto mt-12 max-w-[43rem] border-t pt-7">
           {children}
         </footer>
       ) : null}
@@ -119,7 +214,7 @@ export function PostArticle({
   );
 }
 
-/** The way back to the index, under the prose. */
+/** The way back to the index, styled as a tactile pill. */
 export function PostBackLink() {
   const locale = useLocale();
   const t = useTranslate();
@@ -127,9 +222,12 @@ export function PostBackLink() {
   return (
     <Link
       to={localizePath("/", locale)}
-      className="text-muted-foreground hover:text-primary inline-flex items-center gap-1.5 font-mono text-xs tracking-wide transition-colors"
+      className="editorial-surface text-muted-foreground hover:border-primary/40 hover:text-primary group inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 font-mono text-xs tracking-wide transition-colors"
     >
-      <span aria-hidden="true">←</span>
+      <ArrowLeft
+        aria-hidden="true"
+        className="size-3.5 transition-transform duration-200 group-hover:-translate-x-0.5"
+      />
       <span>{t("post.back")}</span>
     </Link>
   );
@@ -141,7 +239,7 @@ export function PostBackLink() {
  */
 export function PostSources({ children }: { children: ReactNode }) {
   return (
-    <p className="text-muted-foreground [&_a]:text-primary [&_a]:decoration-primary/40 [&_a]:hover:decoration-primary mt-4 text-xs leading-relaxed [&_a]:underline [&_a]:underline-offset-4 [&_a]:transition-colors">
+    <p className="text-muted-foreground [&_a]:text-primary [&_a]:decoration-primary/40 [&_a]:hover:decoration-primary mt-5 text-xs leading-relaxed [&_a]:underline [&_a]:underline-offset-4 [&_a]:transition-colors">
       {children}
     </p>
   );
