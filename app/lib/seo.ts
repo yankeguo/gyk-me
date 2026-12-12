@@ -18,7 +18,7 @@ import {
 } from "~/lib/i18n";
 
 type Page = {
-  /** Locale-less path, e.g. `/` or `/posts/weft`. */
+  /** Locale-less path, e.g. `/` or `/posts/taste`. */
   path: string;
   /** `YYYY-MM-DD`, when the page has a real publication date. */
   lastmod?: string;

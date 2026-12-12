@@ -46,7 +46,7 @@ at build time — in both locales:
 build/
 ├── client/                       # deploy this directory
 │   ├── index.html                # prerendered "/"                 (en)
-│   ├── posts/weft/index.html     # prerendered "/posts/weft"       (en)
+│   ├── posts/taste/index.html    # prerendered "/posts/taste"      (en)
 │   ├── zh/…                      # the same pages, in Chinese
 │   ├── robots.txt                # allow every crawler; written by postbuild
 │   ├── sitemap.xml               # both locales, with hreflang
@@ -109,7 +109,7 @@ The home page is the index: the title is the site name, then the list of posts.
 There is no `/posts` page. Individual articles still live at `/posts/<slug>`.
 
 The site's one parameterized-looking route is deliberately not parameterized.
-`app/routes.ts` declares each post as a static path — `posts/weft`, and its
+`app/routes.ts` declares each post as a static path — `posts/taste`, and its
 `zh` mirror — because only static routes are prerendered, and an article that
 exists only after the client router boots is not worth writing. A new post
 means one entry per locale in `app/routes.ts`, one one-line route module per
